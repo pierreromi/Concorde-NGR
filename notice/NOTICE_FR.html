@@ -52,9 +52,18 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - Notice d'emploi</h1>
-  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.0</strong> · 11/11/2026</div>
+  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.3</strong> · 01/12/2026</div>
   <div class="lang"><a class="on" href="NOTICE_FR.html">Français</a><a href="NOTICE_EN.html">English</a></div>
 </header>
+<!-- SECTION: AVERTISSEMENT_BETA -->
+<div class="box warn" style="max-width:980px;margin:12px auto">
+  <strong>⚠️ Version bêta.</strong> Le Concorde NGR V1.3 est encore en phase de test : il reste certainement des erreurs. Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
+  <ul>
+    <li><strong>Approche RNAV gérée : en test.</strong> Elle fonctionne, mais quelques petits problèmes sont connus ; ils seront corrigés dans les prochaines versions. Pour une approche critique, préférez l'ILS.</li>
+    <li><strong>Installation : <code>installer.bat</code>.</strong> Tant que le Concorde NGR reste en bêta, l'installation et la désinstallation se font avec <code>installer.bat</code>.</li>
+  </ul>
+</div>
+<!-- FIN: AVERTISSEMENT_BETA -->
 <nav class="toc">
   <a href="#premier-vol">Premier vol</a>
   <a href="#installation">Installation</a>
@@ -62,6 +71,7 @@
   <a href="#pages">Les pages</a>
   <a href="#sommeil">Sommeil</a>
   <a href="#puriste">Mode puriste</a>
+  <a href="#fenetres-plugin">Abaque et carton</a>
   <a href="#surveillance-fms">Surveillance FMS</a>
   <a href="#pilote-auto">Pilote automatique</a>
   <a href="#ecran-cockpit">Écran du cockpit</a>
@@ -176,7 +186,7 @@
       <tr><td>L1</td><td>SPD KT/MACH</td><td>Vitesse ou Mach de croisière : <code>350/</code>, <code>/0.93</code>, <code>350/0.93</code>, <code>M2.02</code>. <kbd>CLR</kbd> efface : l'avion vole alors au Mach du <strong>COST INDEX</strong>. Une vitesse saisie ici est toujours prioritaire sur le CI.</td></tr>
       <tr><td>L2</td><td>&lt;SIMBRIEF</td><td>Ouvre la page SIMBRIEF.</td></tr>
       <tr><td>L3</td><td>&lt;FICHIERS .FMS</td><td>Liste des plans <code>.fms</code> de X-Plane.</td></tr>
-      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> à <code>200</code>, <strong>100 = vol optimal : le plus vite que permet la température au nez</strong> (125 °C, 2 °C sous la TMO de 127 °C), selon l'air réel : environ M2,05 en atmosphère standard, M2,14 à −65 °C, jusqu'à M2,30 en air très froid. CI 200 = jusqu'à 127 °C ; plus bas = plus lent, jusqu'à M1,80 (CI 0). Affiche le Mach obtenu. <kbd>CLR</kbd> = 100. Touche vide = page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
+      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> à <code>200</code>, <strong>100 = vol optimal : M2,05</strong>, ou moins en air chaud si la température au nez atteint 125 °C avant (2 °C sous la TMO de 127 °C). Au-delà de M2,05 le gain de distance par tonne est faible. De 100 à 200 : plus vite, jusqu'au Mach de la TMO 127 °C selon l'air réel (M2,14 à −65 °C, jusqu'à M2,30 en air très froid) ; plus bas = plus lent, jusqu'à M1,80 (CI 0). Affiche le Mach obtenu. <kbd>CLR</kbd> = 100. Touche vide = page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
       <tr><td>L5</td><td>MODE CRZ</td><td>Mode de croisière : <strong>ASCENDANTE</strong> ou <strong>PALIER</strong>. La touche ouvre la page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
       <tr><td>L6</td><td>&lt;DEPARTURE</td><td>Piste et SID de départ.</td></tr>
       <tr><td>R1</td><td>FROM/TO</td><td>Départ / arrivée du plan (vert si chargé, orange si vide).</td></tr>
@@ -247,6 +257,7 @@
     <li><strong>ARRIVAL :</strong> approche ▸ VIA (ou <code>NO VIA</code>) ▸ STAR (ou <code>NO STAR</code>) ▸ transition. L1 revient aux approches, R1 aux STAR.</li>
     <li><strong>R6 <code>INSERT*</code></strong> (orange) : insère dans le plan et le FMS X-Plane, puis ouvre F-PLN. <strong>L6 <code>&lt;F-PLN</code></strong> : sortir sans insérer.</li>
   </ul>
+  <div class="box"><strong>Approche RNAV gérée (V1.3, en test) :</strong> choisissez une approche RNAV / RNP / GPS (le choix <code>AUTO</code> prend la meilleure variante de la piste). Si aucun ILS n'est reçu, le MCDU guide en GERE : échelle RNP et écart latéral <code>XTK</code> sur le ND (alerte orange si l'écart dépasse la RNP), puis après le FAF la <strong>finale sur la pente publiée (VPA)</strong> avec l'écart vertical <code>V/DEV</code> (1 point = 100 ft). Pas d'autoland en RNAV, comme en réalité : débrayez le pilote automatique au minimum. Une approche ILS reste guidée par LOC / GLIDE Colimata.</div>
   <div class="page" style="grid-template-columns:1fr 1fr">
     <figure><img src="images/capture_departure.png" alt="Page DEPARTURE"><figcaption>DEPARTURE : choix de la piste.</figcaption></figure>
     <figure><img src="images/capture_arrival.png" alt="Page ARRIVAL"><figcaption>ARRIVAL : approche, VIA et STAR choisies, INSERT*.</figcaption></figure>
@@ -326,7 +337,8 @@
     <tr><td>—</td><td>FOB/GW · EFOB/RES</td><td>Carburant, masse ; carburant à l'arrivée / réserve.</td></tr>
     <tr><td>—</td><td>ACT FF/AUTON · TRIP EST · MOY FF/TEMPS</td><td>Débit actuel et autonomie, trajet estimé, débit moyen et temps de vol.</td></tr>
   </table>
-  <p><strong>APPR (approche)</strong> : VAPP (avec correction de vent), VLS, masse à l'atterrissage (orange au-dessus de la MLW), destination et approche, nez 12,5° / visière basse, assiette ~10° en approche et ~12° au toucher, trim carburant LANDING, rappels 60 ft THR IDLE et REVERSE au toucher.</p>
+  <p><strong>APPR (approche)</strong> : VAPP <strong>norme Air France</strong> (VREF du TU2B + 7 kt, + 1/3 du vent au-delà de 15 kt, + correction OPTIONS, plafond VREF + 17), VREF, masse à l'atterrissage (orange au-dessus de la MLW), destination et approche, nez 12,5° / visière basse, assiette ~10° en approche et ~12° au toucher, trim carburant LANDING, rappels 60 ft THR IDLE et REVERSE au toucher.</p>
+  <p><strong>Mêmes chiffres que le carton atterrissage (V1.3) :</strong> dès que le carton du plugin est calculé pour l'arrivée, la page reprend ses valeurs (météo X-Plane au seuil, toutes les 10 s) : VAPP = VTT du carton, VREF, masse à l'atterrissage, <strong>VENT SEUIL</strong> (direction/force/rafale), <strong>FACE/TRAV</strong> (orange au-delà de 25 kt sur piste sèche, 20 kt mouillée), <strong>ETAT/MARGE</strong> (piste sèche/mouillée, marge de longueur), <strong>EFOB ATT</strong>, <strong>SOURCE CARTON</strong>. Sans carton : METAR (mis à jour toutes les 5 min), SOURCE METAR.</p>
   <h3 id="p-modecrz">MODE CROISIÈRE</h3>
   <p>Accès : <em>INIT</em> touche L5 (ou L4 vide), ou <em>PERF CRZ &gt; OPTI CRUISE ALT</em> touche R3. Compare, du point actuel jusqu'à la descente (montée restante et vent compris), le temps de vol, le carburant et le carburant à l'arrivée (EFOB, orange sous les réserves) :</p>
   <table>
@@ -389,8 +401,8 @@
       <tr><td>GW · FOB</td><td>Masse totale ; carburant à bord (t).</td></tr>
       <tr><td>TRIP/TIME · DIST</td><td>Carburant et temps du trajet ; distance restante.</td></tr>
       <tr><td>RTE RSV/ALTN</td><td>Réserve de route / carburant de dégagement.</td></tr>
-      <tr><td>DIST REST PRED · LIVE</td><td>Marge de distance au-delà de la destination, prévue et selon la consommation actuelle (vert si positive, orange si négative).</td></tr>
-      <tr><td>DIST POSS/AUTON</td><td>Distance franchissable et autonomie.</td></tr>
+      <tr><td>DIST REST PRED · LIVE</td><td>Marge de distance au-delà de la destination, prévue et selon la consommation actuelle (vert si positive, orange si négative). Règle Air France : réserve 12,4 t = dégagement 6,0 t (140 NM) + attente 30 min 6,4 t ; affichage « RES 140+X NM » : X = DIST POSS − 140 NM du dégagement (vert, orange si la réserve est entamée, rouge si le carburant est insuffisant). Fin de vol calculée sur la vraie descente.</td></tr>
+      <tr><td>DIST POSS/AUTON</td><td>Distance franchissable et autonomie avec <strong>tout</strong> le carburant (orange si on entame la réserve, rouge si insuffisant).</td></tr>
       <tr><td>LW FCST/MLW</td><td>Masse prévue à l'atterrissage / masse maximale (orange si dépassée : pensez au JETTISON).</td></tr>
       <tr><td>R6 JETTISON&gt;</td><td>Ouvre la vidange (orange pendant une vidange).</td></tr>
     </table>
@@ -497,6 +509,7 @@
     <tr><td>AVION</td><td>L'avion vu de dessus : train, nez, inverseurs, carburant, centrage.</td></tr>
     <tr><td>METEO</td><td>Départ et arrivée : METAR, vent dessiné sur les pistes, pistes utilisables par le Concorde (<code>BEST</code> = la meilleure, <code>COURTE</code> en orange), QNH, température, visibilité.</td></tr>
     <tr><td>FUEL PRED · JET</td><td>Raccourcis vers FUEL PRED et JETTISON.</td></tr>
+    <tr><td>ABAQUE</td><td>(V1.3) L'abaque de croisière supersonique Air France (TU2B 11.35.20, niveau selon la masse) en direct : courbes de montée, droite ISA du moment, trace du vol et position de l'avion. En tête : niveau TU2B et <strong>écart en FL</strong> (orange si TROP HAUT / TROP BAS, au-delà de 8 FL) ; consommation comparée au manuel. Même contenu que la fenêtre « abaque » du plugin. Lecture seule.</td></tr>
   </table>
   <div class="page" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <figure><img src="images/capture_statut_gen.png" alt="STATUT GEN"><figcaption>GEN</figcaption></figure>
@@ -575,12 +588,96 @@
   <ul>
     <li><strong>Activer :</strong> <em>Plugins &gt; Concorde_NGR &gt; Mode puriste (sans MCDU)</em>. La coche s'applique <strong>tout de suite</strong>, sans relancer X-Plane, et reste mémorisée pour les vols suivants. Décocher : le MCDU revient environ 5 s après.</li>
     <li><strong>Ce qui disparaît :</strong> l'écran et la fenêtre du MCDU et toutes ses fonctions (SimBrief, F-PLN, GERE, carburant, checklists, voix, ND, JETTISON).</li>
-    <li><strong>Ce qui reste actif :</strong> poussée réelle, traînée, consommation réaliste, centrage automatique simulé, amortisseur de tangage, aiguille de Mach à 2,40, VMO, température au nez, roll prediction.</li>
+    <li><strong>Ce qui reste actif :</strong> poussée réelle, traînée, consommation réaliste, centrage automatique simulé, amortisseur de tangage, limites VMO / TMO sur les cadrans (barber poles), température au nez, roll prediction.</li>
     <li><strong>Voyant TMO :</strong> le master caution orange (pilote et copilote) s'allume quand la température au nez dépasse <strong>127 °C</strong> et s'éteint sous 126 °C. Pas de voix.</li>
   </ul>
-  <div class="box"><strong>Pilote automatique Colimata :</strong> <strong>MAX CLIMB</strong> demande AP1 ou AP2 engagé ; l'avion monte en tenant la VMO, puis passe seul en <strong>MAX CRUISE à M1,99</strong>. MAX CRUISE engagé seul n'agit pas sous M1,99. V/S, ALT HOLD ou PITCH HOLD annulent MAX CLIMB et MAX CRUISE.</div>
+  <div class="box"><strong>MAX CLIMB / MAX CRUISE (V1.3) :</strong> AP1 ou AP2 engagé, au-dessus de <strong>M1,0</strong>, le plugin pilote à la place de Colimata, avec la loi du MCDU. Les auto-manettes AT1/AT2 sont coupées et <strong>le plugin bouge les manettes</strong> (gaz visibles ; la réchauffe n'est jamais touchée).<br><strong>MAX CLIMB</strong> (supersonique) : gaz pleins, montée à la vitesse limite (VMO / TMO) jusqu'au Mach de croisière du TU2B (M2,00 au plus), V/S jusqu'à 3 000 ft/min (5 000 au-dessus de M1,7). Sous M1,0, MAX CLIMB reste celui de Colimata.<br><strong>MAX CRUISE</strong> : Mach 2,04 (ou le Mach du TU2B en air chaud), au <strong>niveau de croisière ascendante du TU2B</strong> selon la masse et la température.<br><strong>Reprendre la main :</strong> bouger une manette ou le manche, ou appuyer sur V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND : le plugin lâche tout et rallume AT1/AT2. Nouvel appui sur MAX CLIMB / MAX CRUISE pour reprendre.</div>
+  <h3 id="guide-puriste">Guide de vol puriste, étape par étape</h3>
+  <p>Vous gérez vous-même la navigation (CIVA INS, 9 points saisis à la main, ou votre GPS Garmin G1000), le carburant, le <strong>centrage</strong> et l'<strong>engine rating</strong>. Pour chaque étape : ce qu'il faut faire, et <em>pourquoi</em>. (Même texte : <code>notice\GUIDE_PURISTE_FR.txt</code>.)</p>
+  <h3>1. Préparation au sol</h3>
+  <ol class="steps">
+    <li><strong>Plan de vol</strong> : préparez la route, puis entrez les waypoints dans le CIVA INS (9 points au maximum : prenez les principaux, la suite se rentre en vol), ou dans votre GPS Garmin G1000.<br><span class="muted">Pourquoi : c'était la méthode de l'époque ; l'INS ne connaissait que ce que l'équipage lui donnait.</span></li>
+    <li><strong>Carburant</strong> : faites le plein vous-même. Trajet + réserve Air France <strong>12,4 t</strong> (dégagement 6,0 t + attente 30 min 6,4 t) + roulage (~1 t). Capacité maximale 95 t.<br><span class="muted">Pourquoi : le Concorde consomme énormément à basse altitude et en subsonique ; une attente ou un déroutement imprévu coûte vite plusieurs tonnes.</span></li>
+    <li><strong>Centrage sur GROUND.</strong></li>
+    <li><strong>Engine rating sur TAKE-OFF (TO).</strong><br><span class="muted">Pourquoi : les moteurs sont autorisés à leur poussée maximale de décollage.</span></li>
+    <li><strong>Vitesses de décollage</strong> : V1 / VR / V2 selon la masse (outils Colimata).</li>
+    <li><strong>Démarrage des moteurs</strong> : procédure Colimata (panneau mécanicien).</li>
+    <li>Ouvrez les deux fenêtres utiles (<em>Plugins &gt; Concorde_NGR</em>) : <strong>abaque de croisière</strong> (votre feuille de route en supersonique) et <strong>carton atterrissage</strong> (à préparer pour la destination).</li>
+  </ol>
+  <h3>2. Décollage et montée subsonique</h3>
+  <ol class="steps">
+    <li><strong>Centrage sur TAKE OFF</strong>, puis décollage <strong>réchauffe allumée</strong>, à la main.<br><span class="muted">Pourquoi : le carburant est réparti pour placer le centre de gravité à la bonne position pour la rotation et la montée initiale ; l'aile delta porte mal à basse vitesse, il faut beaucoup de poussée pour décoller dans une longueur de piste raisonnable.</span></li>
+    <li>Après le décollage : <strong>réchauffe coupée</strong>, pilote automatique <strong>AP1 ou AP2</strong> engagé.<br><span class="muted">Pourquoi : la réchauffe double presque la consommation ; la couper réduit aussi le bruit au départ.</span></li>
+    <li><strong>Engine rating (sélecteur TAKE-OFF / FLIGHT) : de TAKE-OFF à FLIGHT</strong>, et le sélecteur CLIMB / CRUISE sur <strong>CLIMB</strong>.<br><span class="muted">Pourquoi : la poussée de décollage n'est autorisée que quelques minutes ; FLIGHT avec CLIMB donne la poussée maximale continue de montée.</span></li>
+    <li><strong>Centrage sur FLIGHT</strong>, une fois l'avion stabilisé en montée, train rentré.<br><span class="muted">Pourquoi : c'est ce mode qui fera reculer le centrage en supersonique (voir MAX CRUISE).</span></li>
+    <li>Sous le FL100 : <strong>250 kt</strong> (parfois 280 kt : voir avec le contrôle). Au-dessus, montez vers la vitesse limite affichée en surveillant les barber poles.<br><span class="muted">Pourquoi : 250 kt est la limite réglementaire sous le FL100 ; au-dessus, moins on passe de temps à basse altitude, moins on consomme.</span></li>
+    <li>En subsonique, les auto-manettes Colimata (AT1/AT2) travaillent comme d'habitude.</li>
+  </ol>
+  <h3>3. Accélération transsonique (la phase la plus délicate)</h3>
+  <ol class="steps">
+    <li>Mettez-vous <strong>en palier vers le FL290</strong> : c'est un bon compromis.<br><span class="muted">Pourquoi : plus bas, l'air dense donne trop de traînée et de consommation ; plus haut, les moteurs ont moins de marge de poussée pour franchir le mur. Le FL290 offre la meilleure marge de poussée par rapport à la traînée.</span></li>
+    <li><strong>Réchauffe allumée</strong>, plein gaz, <strong>en palier</strong>.<br><span class="muted">Pourquoi : entre M0,95 et M1,2, la traînée d'onde fait un pic (le « mur du son »). La réchauffe donne le supplément pour le traverser. En palier, toute la poussée sert à accélérer.</span></li>
+    <li><strong>Maîtrisez la traversée transsonique</strong> : restez en palier et laissez accélérer jusqu'à une stabilisation vers <strong>M1,3 – M1,5</strong>.<br><span class="muted">Pourquoi : tant que le pic de traînée n'est pas franchi, la marge de poussée est faible. Si l'avion monte trop tôt, il reperd sa vitesse et peut retomber en subsonique : le carburant de l'accélération est perdu.</span></li>
+  </ol>
+  <h3>4. MAX CLIMB (montée supersonique)</h3>
+  <ol class="steps">
+    <li>Avec AP1 ou AP2 engagé, appuyez sur <strong>MAX CLIMB</strong> quand l'avion est <strong>au-dessus de M1,3, stabilisé en palier</strong>.</li>
+    <li>Le plugin prend la main : il coupe AT1/AT2 et <strong>bouge les manettes lui-même</strong> (vous voyez les gaz sur le pupitre) ; gaz pleins, montée à la vitesse limite (VMO ou TMO) ; V/S jusqu'à 3 000 ft/min (5 000 au-dessus de M1,7) ; il ne dépasse pas le Mach de croisière du manuel (M2,00 au plus, moins en air chaud).<br><span class="muted">Pourquoi : comme Air France : coller à la VMO donne la montée la plus rapide et la plus économique.</span></li>
+    <li>Vers <strong>M1,70 : réchauffe coupée</strong>. Le plugin ne touche jamais la réchauffe : c'est à vous.<br><span class="muted">Pourquoi : à partir de là, les entrées d'air et les moteurs Olympus sont très efficaces ; la poussée sèche suffit et la réchauffe ne ferait que brûler du carburant.</span></li>
+    <li>Vers <strong>M1,80 – M1,90 : sélecteur CLIMB / CRUISE sur CRUISE</strong>.<br><span class="muted">Pourquoi : l'avion approche de son Mach de croisière, le gros de la montée est fait. Le régime CRUISE ménage les moteurs, qui vont tourner des heures à Mach 2, tout en laissant assez de poussée pour finir l'accélération.</span></li>
+    <li>Sous M1,0, MAX CLIMB reste celui de Colimata. Sur l'abaque, votre trace doit rejoindre la courbe du manuel.</li>
+  </ol>
+  <h3>5. MAX CRUISE (croisière ascendante)</h3>
+  <ol class="steps">
+    <li><strong>MAX CRUISE s'enclenche automatiquement</strong> à la fin de MAX CLIMB.</li>
+    <li>Le plugin tient au maximum <strong>Mach 2,04</strong> dans les meilleures conditions ; sinon, selon la température, la masse et l'altitude, la vitesse s'adapte pour voler à la <strong>meilleure distance par tonne</strong> (vitesse × finesse / consommation). Sur le Concorde, voler vite est l'économie : grâce aux entrées d'air et au rendement de l'Olympus, on parcourt environ 57 NM par tonne à M2 contre 23 à M0,95 ; au-delà de ~M2,05 le gain devient faible.<br><span class="muted">Pourquoi : au-delà de Mach 2,04, l'échauffement cinétique dépasse la TMO de 127 °C au nez ; la structure en aluminium ne doit pas chauffer davantage. En air chaud, la limite est atteinte plus tôt, donc le Mach est plus bas.</span></li>
+    <li>Mach 2,04 est une sécurité : vous pouvez adapter votre vitesse si la TMO n'est pas atteinte. Pour cela, coupez MAX CRUISE et gérez la vitesse sur le panneau du pilote automatique ; MAX CLIMB poursuivra sa montée.</li>
+    <li>L'avion suit le <strong>niveau de croisière ascendante du TU2B</strong> : il monte doucement en s'allégeant (typiquement du FL500 au FL580).<br><span class="muted">Pourquoi : l'altitude optimale dépend de la masse. En brûlant son carburant, l'avion s'allège et son meilleur niveau monte. Le vrai Concorde ne faisait pas de paliers en croisière.</span></li>
+    <li><strong>Centrage</strong> : vérifiez qu'il est bien reculé (mode FLIGHT).<br><span class="muted">Pourquoi : en supersonique, le centre de poussée de l'aile recule. Le carburant transféré vers l'arrière équilibre l'avion sans braquer les élevons, ce qui créerait de la traînée et ferait consommer davantage.</span></li>
+    <li>À surveiller : <strong>abaque</strong> (écart en FL, consommation comparée au manuel, NM par tonne : c'est votre FMS de croisière) ; <strong>voyant TMO</strong> (master caution orange, au-delà de 127 °C) ; <strong>carburant</strong> (bilan régulier : restant, trajet restant, réserve 12,4 t).</li>
+  </ol>
+  <h3>6. Reprendre la main</h3>
+  <ol class="steps">
+    <li>Bougez une manette ou le manche, ou appuyez sur un autre mode (V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND) : le plugin lâche tout et rallume AT1/AT2. Nouvel appui sur MAX CLIMB pour lui rendre la main.</li>
+    <li><strong>Manette physique</strong> : ne la touchez pas pendant MAX CLIMB / MAX CRUISE (la bouger = reprendre la main). Avant de reprendre, mettez-la à peu près à la position des manettes à l'écran, pour éviter un à-coup de poussée.</li>
+  </ol>
+  <h3>7. Descente et décélération</h3>
+  <ol class="steps">
+    <li>Commencez tôt, environ <strong>200 à 250 NM</strong> avant la destination : réduisez les gaz et laissez descendre le Mach en descendant.<br><span class="muted">Pourquoi : à Mach 2, l'avion parcourt plus de 20 NM par minute ; il faut beaucoup de distance pour perdre la vitesse et 50 000 ft.</span></li>
+    <li><strong>Centrage sur DESCENT</strong> au début de la décélération, et <strong>sélecteur CLIMB / CRUISE de CRUISE à CLIMB</strong>.<br><span class="muted">Pourquoi : en ralentissant, le centre de poussée revient vers l'avant ; le carburant doit revenir vers l'avant en même temps, sinon l'avion devient cabreur et difficile à équilibrer.</span></li>
+    <li>Repassez en <strong>subsonique</strong> avant la côte ou les zones habitées.<br><span class="muted">Pourquoi : le bang supersonique, interdit au-dessus des terres, porte loin devant et sur les côtés de l'avion.</span></li>
+    <li>Descente avec les modes habituels (V/S, IAS, ALT HOLD) et AT1/AT2.</li>
+    <li>Préparez le <strong>carton atterrissage</strong> : piste, sèche / mouillée, VREF et VTT (norme Air France), marge de piste, verdict.</li>
+  </ol>
+  <h3>8. Approche et atterrissage</h3>
+  <ol class="steps">
+    <li><strong>Centrage sur LANDING</strong> en approche, avant la finale, et <strong>engine rating de FLIGHT à TAKE-OFF</strong>.<br><span class="muted">Pourquoi : le centre de gravité est placé pour la basse vitesse et la forte incidence de l'approche.</span></li>
+    <li>Vitesse d'approche = <strong>VTT du carton</strong> (météo au seuil, mise à jour toutes les 10 s).<br><span class="muted">Pourquoi : VTT = VREF + 7 kt (+ 1/3 du vent fort). Cette marge protège contre les rafales ; l'aile delta perd vite de la portance si la vitesse chute.</span></li>
+    <li>Nez 12,5° / visière basse, assiette ~10° en approche et ~12° au toucher.<br><span class="muted">Pourquoi : le delta vole à forte incidence à basse vitesse ; sans nez baissé, le pilote ne verrait pas la piste.</span></li>
+    <li>60 ft : <strong>THR IDLE</strong> ; au toucher : <strong>REVERSE</strong>.</li>
+  </ol>
+  <div class="box ok"><strong>Les bons réflexes</strong><ul>
+    <li>Vous êtes seul responsable de la navigation, du carburant et du centrage : faites un bilan à chaque grande étape.</li>
+    <li><strong>Centrage</strong> : GROUND → TAKE OFF → FLIGHT (train rentré, montée stable) → DESCENT → LANDING.</li>
+    <li><strong>Engine rating</strong> (TAKE-OFF / FLIGHT) : TAKE-OFF → FLIGHT après le décollage → TAKE-OFF en approche.</li>
+    <li><strong>CLIMB / CRUISE</strong> : CLIMB après le décollage → CRUISE vers M1,80 – M1,90 → CLIMB en descente.</li>
+    <li>Transsonique <strong>en palier</strong> (FL290) ; MAX CLIMB seulement une fois stabilisé au-dessus de M1,3.</li>
+    <li>Réchauffe coupée vers M1,70.</li>
+    <li>Surveillez toujours la température au nez (TMO 127 °C) et les barber poles.</li>
+  </ul></div>
 </section>
 <!-- FIN: MODE_PURISTE -->
+
+<!-- SECTION: FENETRES_PLUGIN -->
+<section id="fenetres-plugin">
+  <h2>Abaque de croisière et carton atterrissage (V1.3)</h2>
+  <p>Deux fenêtres du plugin, dans les deux modes (MCDU et puriste), ouvertes par le menu <em>Plugins &gt; Concorde_NGR</em>.</p>
+  <ul>
+    <li><strong>Afficher / masquer l'abaque :</strong> l'abaque de croisière supersonique Air France (TU2B 11.35.20, niveau selon la masse et la température). La trace de votre vol s'y dessine ; en bas : niveau et Mach du manuel, écart en FL, consommation comparée au manuel, NM par tonne. Aussi dans le MCDU : <em>STATUT &gt; ABAQUE</em>.</li>
+    <li><strong>Afficher / masquer le carton atterrissage :</strong> aéroport (saisi, arrivée du MCDU ou destination du FMS X-Plane), piste, état SECHE / MOUILLEE, METAR (QNH, vent, température), <strong>VLA / VREF et VTT selon la norme Air France</strong>, masse à l'atterrissage, distances requises et marge sur la piste, verdict <strong>PISTE OK / LIMITE (urgence) / PISTE TROP COURTE</strong>.</li>
+  </ul>
+</section>
+<!-- FIN: FENETRES_PLUGIN -->
 
 <!-- SECTION: SURVEILLANCE_FMS -->
 <section id="surveillance-fms">
@@ -668,11 +765,12 @@
     <tr><td>V1.1</td><td>20/11/2026</td><td>Réserves Air France ; alerte carburant au-delà de la capacité (95 t) ; GERE : 250 kt au décollage, accélération supersonique collée à la VMO, auto-manettes débrayées au toucher ; vitesse maximale par la température au nez (TMO 127 °C, air réel), aiguille de Mach à 2,40, alarme TMO ; COST INDEX 100 = le plus vite que permet la température ; checklist CRUISE : AP MAX CRUISE OFF. ; COST INDEX 0–200 (100 = optimum, 200 = M2,04) avec heure d'arrivée voulue ; sélecteur ALT = autorisation du contrôle ; INIT 2/2 ; MODE CROISIÈRE et niveau OPTI selon le tableau Air France ; consommation supersonique calculée depuis la poussée ; ND : boutons WPT, VOR.D, NDB, ARPT (aéroports selon la masse) ; page OPTI réorganisée, valeurs seules centrées sur leur touche, code SQWK sous l'avion (SURV). 23/11 : COPILOTE ALT (le MCDU affiche au sélecteur la limite de chaque étape) ; contrainte du SID levée en tournant le sélecteur ; niveau OPTI selon le vent de chaque niveau (FL450-600, jet stream) et le COST INDEX (100 économie, 150 compromis, 200 vitesse) ; vent pris en compte jusqu'au FL530 ; redescente de croisière vers un meilleur vent avec l'ALT SEL ; plus de chute ni de cabré en croisière et au TOD (plugin) ; PA SELON VITESSE (inclinaison max 30/25/20°) ; ROLL PREDICTION selon le Mach (expérimental, ON/OFF) ; écran noir : batterie lue par le plugin + bouton START NGR de secours ; un seul installateur (réglages du pilote automatique inclus dans installer.bat).</td></tr>
     <tr><td>V1.11</td><td>24/11/2026</td><td>Correction : pages OPTIONS et GERE inutilisables en V1.1.</td></tr>
     <tr><td>V1.2</td><td>27/11/2026</td><td><strong>Mode puriste (sans MCDU)</strong> dans le menu Plugins &gt; Concorde_NGR, avec voyant TMO ; MAX CLIMB du pilote automatique Colimata de nouveau fonctionnel ; menu du plugin en français ou en anglais selon la langue d'X-Plane.</td></tr>
+    <tr><td>V1.3</td><td>01/12/2026</td><td><strong>Approche RNAV gérée</strong> (choix AUTO, échelle RNP, finale sur la pente VPA) ; <strong>abaque de croisière</strong> et <strong>carton atterrissage</strong> (norme Air France) dans le menu du plugin ; <strong>barber poles</strong> des anémomètres et machmètres = limite la plus restrictive (VMO, TMO avec l'air réel, M2,40) ; Mach max de l'avion 2,305 ; consommation recalée sur le manuel Air France (croisière, réchauffe, accélération transsonique, montée) ; croisière ascendante qui suit le niveau du manuel ; mode puriste : MAX CLIMB / MAX CRUISE pilotés par le plugin avec gaz visibles (Mach 2,04 au niveau TU2B) ; FUEL PRED selon la règle Air France (réserve 12,4 t) ; VAPP norme Air France et page PERF APPR aux chiffres du carton atterrissage ; plein de carburant en un seul appui ; fausses alarmes Colimata au-delà de M2,04 / M2,08 supprimées.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.2 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.3 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
 </body>
 </html>

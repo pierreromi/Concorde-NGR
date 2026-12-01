@@ -1,0 +1,117 @@
+CONCORDE NGR - FLYING IN PURIST MODE (guide V1.3)
+=================================================
+
+THE IDEA
+--------
+In purist mode you fly like the crews of the time. The MCDU disappears: no SimBrief, no MANAGED mode, no checklists, no voice.
+You manage yourself: navigation (CIVA INS, 9 waypoints entered by hand, or your Garmin G1000 GPS), fuel, CG (CENTRE OF GRAVITY) and ENGINE RATING.
+Concorde NGR stays active in the background: realistic thrust, drag and fuel burn, VMO / TMO barber poles, nose temperature and TMO light, and in supersonic flight MAX CLIMB / MAX CRUISE flown by the plugin.
+
+Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediately and is remembered for the next flights.
+
+
+1. ON THE GROUND
+----------------
+1. Flight plan: prepare the route, then enter the waypoints in the CIVA INS (9 at most: take the main ones, enter the rest in flight), or in your Garmin G1000 GPS.
+   Why: that was the method of the time; the INS only knew what the crew gave it.
+2. Fuel: load it yourself. Trip + Air France reserve 12.4 t (alternate 6.0 t + 30 min holding 6.4 t) + taxi (~1 t). Maximum capacity 95 t.
+   Why: Concorde burns a lot at low altitude and subsonic; an unexpected hold or diversion quickly costs several tonnes.
+3. CG mode on GROUND.
+4. Engine rating on TAKE-OFF (TO).
+   Why: the engines are cleared to their maximum take-off thrust.
+5. Take-off speeds: V1 / VR / V2 for the weight (Colimata tools).
+6. Engine start: Colimata procedure (engineer panel).
+7. Open the two useful windows (Plugins > Concorde_NGR): cruise chart (your supersonic road map) and landing card (to prepare for the destination).
+
+
+2. TAKE-OFF AND SUBSONIC CLIMB
+------------------------------
+1. CG mode on TAKE OFF, then take-off with reheat on, hand flown.
+   Why: the fuel is distributed to put the centre of gravity in the right place for rotation and initial climb; the delta wing gives little lift at low speed, a lot of thrust is needed to take off within a reasonable runway length.
+2. After take-off: reheat off, autopilot AP1 or AP2 engaged.
+   Why: reheat almost doubles the fuel burn; switching it off also reduces departure noise.
+3. Engine rating (TAKE-OFF / FLIGHT selector): from TAKE-OFF to FLIGHT, and the CLIMB / CRUISE selector on CLIMB.
+   Why: take-off thrust is only allowed for a few minutes; FLIGHT with CLIMB gives maximum continuous climb thrust.
+4. CG mode on FLIGHT, once the aircraft is in a stable climb, gear up.
+   Why: this mode will move the CG aft in supersonic flight (see MAX CRUISE).
+5. Below FL100: 250 kt (sometimes 280 kt: check with ATC). Above, climb towards the displayed limit speed, watching the barber poles.
+   Why: 250 kt is the regulatory limit below FL100; above it, the less time spent low, the less fuel burnt.
+6. Subsonic: the Colimata autothrottles (AT1/AT2) work as usual.
+
+
+3. TRANSONIC ACCELERATION (THE MOST DELICATE PHASE)
+---------------------------------------------------
+1. Level off around FL290: a good compromise.
+   Why: lower, the dense air means too much drag and fuel burn; higher, the engines have less thrust margin to break through. FL290 gives the best thrust-over-drag margin.
+2. Reheat on, full throttle, level.
+   Why: between M0.95 and M1.2 the wave drag peaks (the "sound barrier"). Reheat gives the extra thrust to get through. Level, all the thrust goes into acceleration.
+3. Master the transonic crossing: stay level and let it accelerate until stabilised around M1.3 - M1.5.
+   Why: until the drag peak is passed the thrust margin is small. Climb too early and the aircraft loses its speed and may fall back subsonic: the acceleration fuel is wasted.
+
+
+4. MAX CLIMB (SUPERSONIC CLIMB)
+-------------------------------
+1. With AP1 or AP2 engaged, press MAX CLIMB when the aircraft is above M1.3, stabilised level.
+2. The plugin takes over: it switches AT1/AT2 off and moves the throttles itself (you see the thrust levers move); full thrust, climb at the limit speed (VMO or TMO); V/S up to 3,000 ft/min (5,000 above M1.7); it does not exceed the manual cruise Mach (M2.00 at most, less in warm air).
+   Why: like Air France: flying along the VMO gives the fastest and most economical climb.
+3. Around M1.70: reheat off. The plugin never touches the reheat: it is your job.
+   Why: from there the air intakes and the Olympus engines are very efficient; dry thrust is enough and reheat would only burn fuel.
+4. Around M1.80 - M1.90: CLIMB / CRUISE selector on CRUISE.
+   Why: the aircraft is close to its cruise Mach and most of the climb is done. CRUISE rating spares the engines, which will run for hours at Mach 2, while leaving enough thrust to finish the acceleration.
+5. Below M1.0, MAX CLIMB stays Colimata's. On the cruise chart, your track should join the manual curve.
+
+
+5. MAX CRUISE (CRUISE-CLIMB)
+----------------------------
+1. MAX CRUISE engages automatically at the end of MAX CLIMB.
+2. The plugin holds at most Mach 2.04 in the best conditions; otherwise, depending on temperature, weight and altitude, the speed adapts to fly at the best distance per tonne (speed x lift-to-drag / fuel burn).
+   On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above ~M2.05 the gain becomes small.
+   Why: beyond Mach 2.04, kinetic heating exceeds the 127 degC TMO at the nose; the aluminium structure must not get any hotter. In warm air the limit is reached earlier, so the Mach is lower.
+3. Mach 2.04 is a safety margin: you may adapt your speed if the TMO is not reached. To do so, switch MAX CRUISE off and manage the speed on the autopilot panel; MAX CLIMB will carry on climbing.
+4. The aircraft follows the TU2B cruise-climb level: it climbs slowly as it gets lighter (typically FL500 to FL580).
+   Why: the optimum altitude depends on weight. Burning fuel makes the aircraft lighter and its best level rises. The real Concorde did not cruise in steps.
+5. CG: check that it has moved aft (FLIGHT mode).
+   Why: in supersonic flight the wing centre of pressure moves aft. Fuel transferred aft balances the aircraft without deflecting the elevons, which would add drag and burn more fuel.
+6. Watch: cruise chart (FL deviation, fuel burn compared with the manual, NM per tonne: your cruise FMS); TMO light (orange master caution, above 127 degC); fuel (regular check: remaining, trip remaining, 12.4 t reserve).
+
+
+6. TAKING OVER
+--------------
+1. Move a throttle or the stick, or press another mode (V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND): the plugin lets go and switches AT1/AT2 back on. Press MAX CLIMB again to give it back control.
+2. Hardware throttle: do not touch it during MAX CLIMB / MAX CRUISE (moving it = taking over). Before taking over, set it roughly to the on-screen lever position to avoid a thrust jump.
+
+
+7. DESCENT AND DECELERATION
+---------------------------
+1. Start early, about 200 to 250 NM before destination: reduce thrust and let the Mach decrease as you descend.
+   Why: at Mach 2 the aircraft covers more than 20 NM per minute; it takes a long distance to lose the speed and 50,000 ft.
+2. CG mode on DESCENT at the start of the deceleration, and CLIMB / CRUISE selector from CRUISE to CLIMB.
+   Why: as the aircraft slows down the centre of pressure moves forward again; the fuel must come forward at the same time, otherwise the aircraft becomes nose-up and hard to trim.
+3. Go back subsonic before the coast or populated areas.
+   Why: the sonic boom, forbidden over land, carries far ahead and to the sides of the aircraft.
+4. Descent with the usual modes (V/S, IAS, ALT HOLD) and AT1/AT2.
+5. Prepare the landing card: runway, dry / wet, VREF and VTT (Air France standard), runway margin, verdict.
+
+
+8. APPROACH AND LANDING
+-----------------------
+1. CG mode on LANDING on approach, before final, and engine rating from FLIGHT to TAKE-OFF.
+   Why: the centre of gravity is set for the low speed and high angle of attack of the approach.
+2. Approach speed = landing card VTT (threshold weather, updated every 10 s).
+   Why: VTT = VREF + 7 kt (+ 1/3 of a strong wind). This margin protects against gusts; the delta wing loses lift quickly if the speed drops.
+3. Nose 12.5 deg / visor down, attitude ~10 deg on approach and ~12 deg at touchdown.
+   Why: the delta flies at a high angle of attack at low speed; without the nose down, the pilot could not see the runway.
+4. 60 ft: THR IDLE; at touchdown: REVERSE.
+
+
+GOOD HABITS
+-----------
+- You alone are responsible for navigation, fuel and CG: check them at every major stage.
+- CG: GROUND -> TAKE OFF -> FLIGHT (gear up, stable climb) -> DESCENT -> LANDING.
+- Engine rating (TAKE-OFF / FLIGHT): TAKE-OFF -> FLIGHT after take-off -> TAKE-OFF on approach.
+- CLIMB / CRUISE: CLIMB after take-off -> CRUISE around M1.80 - M1.90 -> CLIMB in descent.
+- Transonic level (FL290); MAX CLIMB only once stabilised above M1.3.
+- Reheat off around M1.70.
+- Always watch the nose temperature (TMO 127 degC) and the barber poles.
+
+Problems: Discord #bug-reports with your Log.txt.

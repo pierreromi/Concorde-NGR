@@ -1,6 +1,13 @@
 CONCORDE NGR - LISEZ-MOI (francais)                                   English below
 ====================================
 
+!!! VERSION BETA (V1.3) : encore en phase de test, il reste certainement des erreurs.
+    Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
+    - Approche RNAV geree : EN TEST. Elle fonctionne, mais quelques petits problemes sont connus ;
+      ils seront corriges dans les prochaines versions. Pour une approche critique, preferez l'ILS.
+    - Installation : installer.bat. Tant que le Concorde NGR reste en beta, l'installation et la
+      desinstallation se font avec installer.bat.
+
 Requis : X-Plane 12.4.4 ou plus recent uniquement, Windows, Concorde FXP de COLIMATA version 3.53.
 Cet add-on NECESSITE le Concorde FXP version 3 de COLIMATA (X-Plane 12), vendu separement :
 https://store.x-plane.org/Concorde-FXP-version-3--XP12_p_1691.html
@@ -39,6 +46,13 @@ a condition de citer "Concorde NGR - Pierre Romi".
 
 CONCORDE NGR - README (English)
 ===============================
+
+!!! BETA VERSION (V1.3): still being tested, there are certainly some errors left.
+    Please report them on Discord (#bug-reports) with your Log.txt.
+    - Managed RNAV approach: IN TESTING. It works, but a few small issues are known;
+      they will be fixed in the next versions. For a critical approach, prefer the ILS.
+    - Installation: installer.bat. As long as Concorde NGR is in beta, install and uninstall
+      with installer.bat.
 
 Required: X-Plane 12.4.4 or later only, Windows, COLIMATA Concorde FXP version 3.53.
 This add-on REQUIRES the COLIMATA Concorde FXP version 3 (X-Plane 12), sold separately:

@@ -1,7 +1,6 @@
 LICENSE.txt|2401
 grille_mondiale/relief_mondial_pas30.js|81923016
 images/intro_ngb.png|1582216
-images/intro_ngb.png.ori|721821
 sounds/ngb_altalert.wav|138110
 sounds/ngb_caution.wav|46382
 sounds/ngb_chime.wav|111650
@@ -52,4 +51,4 @@ voix/espeak-ng-data/lang/roa/pap|69
 voix/espeak-ng-data/lang/roa/pt|102
 voix/espeak-ng-data/lang/roa/pt-BR|116
 voix/espeak-ng-data/lang/roa/ro|28
-win_x64/Concorde_NGR.xpl|1869824
+win_x64/Concorde_NGR.xpl|2086912

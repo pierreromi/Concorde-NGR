@@ -1,0 +1,132 @@
+CONCORDE NGR - VOLER EN MODE PURISTE (guide V1.3)
+==================================================
+
+LE PRINCIPE
+-----------
+En mode puriste, vous volez comme l'equipage de l'epoque. Le MCDU disparait : pas de SimBrief, pas de GERE, pas de checklists, pas de voix.
+Vous gerez vous-meme : la navigation (CIVA INS, 9 points saisis a la main), le carburant, le CENTRAGE et l'ENGINE RATING.
+Le Concorde NGR reste actif en arriere-plan : poussee, trainee et consommation realistes, barber poles VMO / TMO, temperature au nez et voyant TMO, et en supersonique MAX CLIMB / MAX CRUISE pilotes par le plugin.
+
+Activer : Plugins > Concorde_NGR > Mode puriste (sans MCDU). La coche agit tout de suite et reste memorisee pour les vols suivants.
+
+
+1. PREPARATION AU SOL
+---------------------
+1. Plan de vol : preparez la route, puis entrez les waypoints dans le CIVA INS (9 points au maximum : prenez les principaux, la suite se rentre en vol). ( ou votre gps garmin g1000)
+   Pourquoi : c'etait la methode de l'epoque ; l'INS ne connaissait que ce que l'equipage lui donnait.
+2. Carburant : faites le plein vous-meme. Trajet + reserve Air France 12,4 t (degagement 6,0 t + attente 30 min 6,4 t) + roulage (~1 t). Capacite maximale 95 t.
+   Pourquoi : le Concorde consomme enormement a basse altitude et en subsonique ; une attente ou un deroutement imprevu coute vite plusieurs tonnes.
+3. Centrage sur ground.
+   Pourquoi : le carburant est reparti pour placer le centre de gravite a la bonne position pour la rotation et la montee initiale.
+4. Engine rating sur TAKE-OFF (TO).
+   Pourquoi : les moteurs sont autorises a leur poussee maximale de decollage.
+5. Vitesses de decollage : V1 / VR / V2 selon la masse (outils Colimata).
+6. Demarrage des moteurs : procedure Colimata (panneau mecanicien).
+7. Ouvrez les deux fenetres utiles (Plugins > Concorde_NGR) :
+   - Abaque de croisiere : votre feuille de route en supersonique ;
+   - Carton atterrissage : a preparer pour la destination.
+
+
+2. DECOLLAGE ET MONTEE SUBSONIQUE
+---------------------------------
+1. Decollage rechauffe allumee, a la main.
+   Pourquoi : l'aile delta porte mal a basse vitesse ; il faut beaucoup de poussee pour decoller dans une longueur de piste raisonnable.
+   Centrage sur takeoff.
+2. Apres le decollage : rechauffe coupee, pilote automatique AP1 ou AP2 engage.
+   Pourquoi : la rechauffe double presque la consommation ; la couper reduit aussi le bruit au depart.
+3. Engine rating (selecteur TAKE-OFF / FLIGHT) : de TAKE-OFF a FLIGHT, et le selecteur CLIMB / CRUISE sur CLIMB.
+   Pourquoi : la poussee de decollage n'est autorisee que quelques minutes ; FLIGHT avec CLIMB donne la poussee maximale continue de montee.
+4. Centrage sur FLIGHT, une fois l'avion stabilise en montee, train rentre.
+   Pourquoi : c'est ce mode qui fera reculer le centrage en supersonique (voir 5).
+5. Sous le FL100 : 250 kt. Au-dessus, montez vers la vitesse limite affichee en surveillant les barber poles.
+   Pourquoi : 250 kt est la limite reglementaire sous le FL100 ; au-dessus, moins on passe de temps a basse altitude, moins on consomme.( parfois 280 voir avec le controle )
+6. En subsonique, les auto-manettes Colimata (AT1/AT2) travaillent comme d'habitude.
+
+
+3. ACCELERATION TRANSSONIQUE (la phase la plus delicate)
+--------------------------------------------------------
+1. Mettez-vous en palier vers le FL290 : c'est un bon compromis.
+   Pourquoi : plus bas, l'air dense donne trop de trainee et de consommation ; plus haut, les moteurs ont moins de marge de poussee pour franchir le mur. Le FL290 offre la meilleure marge de poussee par rapport a la trainee.
+2. Rechauffe allumee, plein gaz, EN PALIER.
+   Pourquoi : entre M0,95 et M1,2, la trainee d'onde fait un pic (le "mur du son"). La rechauffe donne le supplement pour le traverser. En palier, toute la poussee sert a accelerer.
+3. Maitrisez la traversee transsonique : restez en palier et laissez accelerer jusqu'a une stabilisation vers M1,3 - M1,5.
+   Pourquoi : tant que le pic de trainee n'est pas franchi, la marge de poussee est faible. Si l'avion monte trop tot, il reperd sa vitesse et peut retomber en subsonique : le carburant de l'acceleration est perdu.
+
+
+4. MAX CLIMB (montee supersonique)
+----------------------------------
+1. Avec AP1 ou AP2 engage, appuyez sur MAX CLIMB quand l'avion est au-dessus de M1,3, stabilisé en palier.
+2. Le plugin prend la main :
+   - il coupe AT1/AT2 et bouge les manettes lui-meme (vous voyez les gaz sur le pupitre) ;
+   - gaz pleins, montee a la vitesse limite (VMO ou TMO) ;
+   - V/S jusqu'a 3 000 ft/min (5 000 au-dessus de M1,7) ;
+   - il ne depasse pas le Mach de croisiere du manuel (M2,00 au plus, moins en air chaud).
+   Pourquoi gaz pleins et vitesse limite : comme Air France. Coller a la VMO donne la montee la plus rapide et la plus economique.
+3. Vers M1,70 : rechauffe coupee. Le plugin ne touche jamais la rechauffe : c'est a vous.
+   Pourquoi : a partir de la, les entrees d'air et les moteurs Olympus sont tres efficaces ; la poussee seche suffit et la rechauffe ne ferait que bruler du carburant.
+4. Vers M1,80 - M1,90 : selecteur CLIMB / CRUISE sur CRUISE.
+   Pourquoi : l'avion approche de son Mach de croisiere, le gros de la montee est fait. Le regime CRUISE menage les moteurs, qui vont tourner des heures a Mach 2, tout en laissant assez de poussee pour finir l'acceleration.
+5. Sous M1,0, MAX CLIMB reste celui de Colimata.
+Sur l'abaque, votre trace doit rejoindre la courbe du manuel.
+
+
+5. MAX CRUISE (croisiere ascendante)
+------------------------------------
+1. MAX CRUISE s'enclenche automatiquement a la fin de MAX CLIMB.
+2. Le plugin tient au maximum Mach 2,04 dans les meilleures conditions ; sinon, selon la temperature, la masse et l'altitude, la vitesse s'adapte pour voler a la meilleure distance par tonne (vitesse x finesse / consommation).
+   Sur le Concorde, voler vite est l'economie : grace aux entrees d'air et au rendement de l'Olympus, on parcourt environ 57 NM par tonne a M2 contre 23 a M0,95 ; au-dela de ~M2,05 le gain devient faible.
+   Pourquoi Mach 2,04 , au-dela, l'echauffement cinetique depasse la TMO de 127 degres C au nez ; la structure en aluminium ne doit pas chauffer davantage. En air chaud, la limite est atteinte plus tot, donc le Mach est plus bas.
+   mais vous pouvez adapter votre vitesse si la TMO n'est pas atteinte mach 2.04 est une sécurité ,(pour cela coupé max cruise et géré cela sur le panneau du pilote automatique,max climb va poursuivre sa montée.
+3. L'avion suit le niveau de croisiere ascendante du TU2B : il monte doucement en s'allegeant (typiquement du FL500 au FL580).
+   Pourquoi : l'altitude optimale depend de la masse. En brulant son carburant, l'avion s'allege et son meilleur niveau monte. Le vrai Concorde ne faisait pas de paliers en croisiere.
+4. Centrage : verifiez qu'il est bien recule (mode FLIGHT).
+   Pourquoi : en supersonique, le centre de poussee de l'aile recule. Le carburant transfere vers l'arriere equilibre l'avion sans braquer les elevons, ce qui creerait de la trainee et ferait consommer davantage.
+5. A surveiller :
+   - Abaque : ecart en FL, consommation comparee au manuel, NM par tonne (c'est votre FMS de croisiere) ;
+   - Voyant TMO (master caution orange) : au-dela de 127 degres C ;
+   - Carburant : bilan regulier (restant, trajet restant, reserve 12,4 t) ;
+  
+
+
+6. REPRENDRE LA MAIN
+--------------------
+Bougez une manette ou le manche, ou appuyez sur un autre mode (V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND) : le plugin lache tout et rallume AT1/AT2. Nouvel appui sur MAX CLIMB pour lui rendre la main.
+Manette physique : ne la touchez pas pendant MAX CLIMB / MAX CRUISE (la bouger = reprendre la main). Avant de reprendre, mettez-la a peu pres a la position des manettes a l'ecran, pour eviter un a-coup de poussee.
+
+
+7. DESCENTE ET DECELERATION
+---------------------------
+1. Commencez tot, environ 200 a 250 NM avant la destination : reduisez les gaz et laissez descendre le Mach en descendant.
+   Pourquoi : a Mach 2, l'avion parcourt plus de 20 NM par minute ; il faut beaucoup de distance pour perdre la vitesse et 50 000 ft.
+2. Centrage sur DESCENT au debut de la deceleration.
+   Pourquoi : en ralentissant, le centre de poussee revient vers l'avant ; le carburant doit revenir vers l'avant en meme temps, sinon l'avion devient cabreur et difficile a equilibrer.
+   Selecteur CLIMB / CRUISE de CRUISE a CLIMB.
+3. Repassez en subsonique avant la cote ou les zones habitees.
+   Pourquoi : le bang supersonique, interdit au-dessus des terres, porte loin devant et sur les cotes de l'avion.
+4. Descente avec les modes habituels (V/S, IAS, ALT HOLD) et AT1/AT2.
+5. Preparez le carton atterrissage : piste, seche / mouillee, VREF et VTT (norme Air France), marge de piste, verdict.
+
+
+8. APPROCHE ET ATTERRISSAGE
+---------------------------
+1. Centrage sur LANDING en approche, avant la finale.
+   Pourquoi : le centre de gravite est place pour la basse vitesse et la forte incidence de l'approche.
+   Engine rating : FLIGHT -> TAKE-OFF
+2. Vitesse d'approche = VTT du carton (meteo au seuil, mise a jour toutes les 10 s).
+   Pourquoi : VTT = VREF + 7 kt (+ 1/3 du vent fort). Cette marge protege contre les rafales ; l'aile delta perd vite de la portance si la vitesse chute.
+3. Nez 12,5 degres / visiere basse, assiette ~10 degres en approche et ~12 degres au toucher.
+   Pourquoi : le delta vole a forte incidence a basse vitesse ; sans nez baisse, le pilote ne verrait pas la piste.
+4. 60 ft : THR IDLE ; au toucher : REVERSE.
+
+
+LES BONS REFLEXES
+-----------------
+- Vous etes seul responsable de la navigation, du carburant et du centrage : faites un bilan a chaque grande etape.
+- Centrage : GROUND -> TAKE OFF -> FLIGHT (train rentre, montee stable) -> DESCENT -> LANDING.
+- Engine rating (TAKE-OFF / FLIGHT) : TAKE-OFF -> FLIGHT apres le decollage -> TAKE-OFF en approche.
+- CLIMB / CRUISE : CLIMB apres le decollage -> CRUISE vers M1,80 - M1,90 -> CLIMB en descente.
+- Transsonique EN PALIER (FL290) ; MAX CLIMB seulement une fois stabilise au-dessus de M1,3.
+- Rechauffe coupee vers M1,70.
+- Surveillez toujours la temperature au nez (TMO 127 degres C) et les barber poles.
+
+Problemes : Discord #bug-reports avec votre Log.txt.

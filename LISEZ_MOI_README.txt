@@ -5,7 +5,7 @@ CONCORDE NGR - LISEZ-MOI (francais)                                   English be
     Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
     - Approche RNAV geree : EN TEST. Elle fonctionne, mais quelques petits problemes sont connus ;
       ils seront corriges dans les prochaines versions. Pour une approche critique, preferez l'ILS.
-    - Installation et MISES A JOUR : installer\Concorde_NGR_installer.bat (nouveau en V1.31).
+    - Installation et MISES A JOUR : installer\Concorde_NGR_Installer.exe (nouveau en V1.31).
 
 Requis : X-Plane 12.4.4 ou plus recent uniquement, Windows, Concorde FXP de COLIMATA version 3.53.
 Cet add-on NECESSITE le Concorde FXP version 3 de COLIMATA (X-Plane 12), vendu separement :
@@ -14,9 +14,9 @@ NON COMPATIBLE avec X-Plane 11 (le plugin utilise l'interface de X-Plane 12, et 
 Concorde FXP v3.53 requis est un avion X-Plane 12).
 X-Plane doit etre FERME pendant l'installation.
 
-NOUVEAU (V1.31) : installer\Concorde_NGR_installer.bat installe, MET A JOUR et desinstalle.
+NOUVEAU (V1.31) : installer\Concorde_NGR_Installer.exe installe, MET A JOUR et desinstalle.
    Il telecharge la version depuis GitHub et ne prend que les fichiers qui ont change (chacun verifie).
-   Ce seul fichier suffit : a chaque nouvelle version, le relancer et choisir 1. Il met aussi a jour
+   Ce seul fichier suffit : a chaque nouvelle version, le relancer et cliquer METTRE A JOUR. Il met aussi a jour
    l'ACF et le cockpit (refaits depuis la sauvegarde .originalconcorde, ACF precedent garde en
    .ngr_avant_maj), ce que Skunkcrafts ne fait pas. La notice va dans Concorde_NGR_documents.
 
@@ -41,7 +41,7 @@ complementaires" puis "Executer quand meme". Pour l'eviter : AVANT d'extraire, c
 Proprietes > cocher "Debloquer" > OK. Si l'antivirus met un fichier en quarantaine (.bat ou .xpl),
 le restaurer et l'autoriser : ces fichiers ne contiennent rien de dangereux.
 
-Desinstaller : Concorde_NGR_installer.bat option 2 (ou installer.bat option 4).
+Desinstaller : Concorde_NGR_Installer.exe bouton DESINSTALLER (ou installer.bat option 4).
 Detail de chaque modification : installer\LISTE_DES_MODIFICATIONS.txt
 Bug : indiquer la version d'X-Plane et joindre X-Plane 12\Log.txt.
 
@@ -57,7 +57,7 @@ CONCORDE NGR - README (English)
     Please report them on Discord (#bug-reports) with your Log.txt.
     - Managed RNAV approach: IN TESTING. It works, but a few small issues are known;
       they will be fixed in the next versions. For a critical approach, prefer the ILS.
-    - Installation and UPDATES: installer\Concorde_NGR_installer.bat (new in V1.31).
+    - Installation and UPDATES: installer\Concorde_NGR_Installer.exe (new in V1.31).
 
 Required: X-Plane 12.4.4 or later only, Windows, COLIMATA Concorde FXP version 3.53.
 This add-on REQUIRES the COLIMATA Concorde FXP version 3 (X-Plane 12), sold separately:
@@ -66,9 +66,9 @@ NOT COMPATIBLE with X-Plane 11 (the plugin uses the X-Plane 12 interface, and th
 Concorde FXP v3.53 is an X-Plane 12 aircraft).
 X-Plane must be CLOSED during installation.
 
-NEW (V1.31): installer\Concorde_NGR_installer.bat installs, UPDATES and uninstalls.
+NEW (V1.31): installer\Concorde_NGR_Installer.exe installs, UPDATES and uninstalls.
    It downloads the version from GitHub and takes only the files that changed (each one checked).
-   This single file is enough: for each new version, run it again and choose 1. It also updates
+   This single file is enough: for each new version, run it again and click UPDATE. It also updates
    the ACF and the cockpit (rebuilt from the .originalconcorde backup, previous ACF kept as
    .ngr_avant_maj), which Skunkcrafts does not do. The manual goes into Concorde_NGR_documents.
 
@@ -92,7 +92,7 @@ If Windows blocks a .bat ("Windows protected your PC"): click "More info" then "
 To avoid it: BEFORE extracting, right-click the zip > Properties > tick "Unblock" > OK.
 If your antivirus quarantines a file (.bat or .xpl), restore and allow it: these files are harmless.
 
-Uninstall: Concorde_NGR_installer.bat option 2 (or installer.bat option 4).
+Uninstall: Concorde_NGR_Installer.exe UNINSTALL button (or installer.bat option 4).
 Details of every change: installer\LIST_OF_CHANGES.txt
 Bug: give your X-Plane version and attach X-Plane 12\Log.txt.
 

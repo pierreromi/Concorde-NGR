@@ -23,7 +23,7 @@ ACF original de reference : MD5 2a219391158d87e35bd5304b46c69254
   airfoils\CONCORDE_DELTA2_NGR_V5.afl        profil d'aile declare dans l'ACF
   Plugin (si accepte) : X-Plane 12\Resources\plugins\Concorde_NGR\ (dossier complet).
 
-3. LIGNES DE CONCORDE_FXP.acf MODIFIEES (25) ET AJOUTEES (13)
+3. LIGNES DE CONCORDE_FXP.acf MODIFIEES (26) ET AJOUTEES (13)
   Ligne = numero dans l'ACF original. Format : cle   ancienne valeur  ->  nouvelle valeur
   -- Profils d'aile (airfoils)
    11600  P _wing/0/_afl_file_1                CONCORDE_DELTA1.afl  ->  CONCORDE_DELTA1_NGR_V5.afl
@@ -44,14 +44,15 @@ ACF original de reference : MD5 2a219391158d87e35bd5304b46c69254
   -- Autres
    27006  P acf/_ott_asi_kts_off_for_full_def  50.000000000  ->  60.000000000
    27008  P acf/_ott_asi_thro_per_sec          0.400000006  ->  0.150000006
-   27015  P acf/_ott_phi_deg_off_for_full_def  13.000000000  ->  16.100000381
-   27016  P acf/_ott_phi_sec_into_future       5.400000095  ->  6.400000095
-   27017  P acf/_ott_phi_sec_to_tune           4.000000000  ->  13.000000000
-   27021  P acf/_ott_roll_rate                 6.900000095  ->  5.900000095
-   27022  P acf/_ott_roll_response             8.699999809  ->  6.699999809
-   27023  P acf/_ott_the_deg_off_for_full_def  15.000000000  ->  18.000000000
-   27024  P acf/_ott_the_deg_per_kt            0.010000000  ->  0.009999999
-   27025  P acf/_ott_the_sec_into_future       5.400000095  ->  6.000000000
+   27015  P acf/_ott_phi_deg_off_for_full_def  13.000000000  ->  3.000000000
+   27016  P acf/_ott_phi_sec_into_future       5.400000095  ->  2.000000000
+   27017  P acf/_ott_phi_sec_to_tune           4.000000000  ->  2.000000000
+   27021  P acf/_ott_roll_rate                 6.900000095  ->  6.000000000
+   27022  P acf/_ott_roll_response             8.699999809  ->  8.000000000
+   27023  P acf/_ott_the_deg_off_for_full_def  15.000000000  ->  12.000000000
+   27024  P acf/_ott_the_deg_per_kt            0.010000000  ->  0.200000003
+   27025  P acf/_ott_the_sec_into_future       5.400000095  ->  4.500000000
+   27027  P acf/_ott_the_sec_to_tune           0.500000000  ->  1.000000000
   -- Tablette 3D : compteur d'objets
    10962  P _obja/count                        44  ->  45
   -- Tablette 3D : 13 lignes AJOUTEES juste apres la derniere ligne "P _obja/43/..." (ligne 10896 de l'original)

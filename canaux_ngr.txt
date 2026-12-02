@@ -1,0 +1,3 @@
+# versions proposees par Concorde_NGR_installer.bat (lu sur la branche main)
+STABLE v1.31-beta
+BETA v1.31-beta

@@ -52,15 +52,15 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - Notice d'emploi</h1>
-  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.3</strong> · 01/12/2026</div>
+  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.31</strong> · 02/12/2026</div>
   <div class="lang"><a class="on" href="NOTICE_FR.html">Français</a><a href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Version bêta.</strong> Le Concorde NGR V1.3 est encore en phase de test : il reste certainement des erreurs. Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
+  <strong>⚠️ Version bêta.</strong> Le Concorde NGR V1.31 est encore en phase de test : il reste certainement des erreurs. Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
   <ul>
     <li><strong>Approche RNAV gérée : en test.</strong> Elle fonctionne, mais quelques petits problèmes sont connus ; ils seront corrigés dans les prochaines versions. Pour une approche critique, préférez l'ILS.</li>
-    <li><strong>Installation : <code>installer.bat</code>.</strong> Tant que le Concorde NGR reste en bêta, l'installation et la désinstallation se font avec <code>installer.bat</code>.</li>
+    <li><strong>Installation et mises à jour : <code>Concorde_NGR_installer.bat</code></strong> (nouveau en V1.31, voir <a href="#installation">Installation</a>). <code>installer.bat</code> reste disponible pour installer sans Internet.</li>
   </ul>
 </div>
 <!-- FIN: AVERTISSEMENT_BETA -->
@@ -107,6 +107,8 @@
   <h2>Installation</h2>
   <p><strong>Ce qu'il faut :</strong> X-Plane 12.4.4 ou plus récent uniquement, Windows 64 bits, Concorde FXP de Colimata version 3.53. <strong>X-Plane doit être fermé</strong> pendant l'installation.</p>
   <p><strong>Non compatible avec X-Plane 11</strong> (le plugin utilise l'interface de X-Plane 12, et le Concorde FXP v3.53 requis est un avion X-Plane 12).</p>
+  <div class="box ok"><strong>Nouveau (V1.31) : <code>Concorde_NGR_installer.bat</code></strong> installe, <strong>met à jour</strong> et désinstalle. Il télécharge la version depuis GitHub et ne prend <strong>que les fichiers qui ont changé</strong> (chaque fichier est vérifié avant de remplacer l'ancien). Ce seul fichier suffit : à chaque nouvelle version, relancez-le et choisissez 1. Contrairement à Skunkcrafts, il met aussi à jour l'ACF et le cockpit : il refait l'ACF depuis la sauvegarde d'origine (<code>.originalconcorde</code>) et garde une copie de l'ACF précédent (<code>.ngr_avant_maj</code>). La notice est mise dans <code>Concorde_NGR_documents</code>, à côté de lui.</div>
+  <p class="muted">Sans Internet, <code>installer\installer.bat</code> (ci-dessous) installe le contenu du zip.</p>
   <ol class="steps">
     <li><strong>Extraire</strong> tout le zip dans un dossier à part (pas directement dans X-Plane).<br><span class="muted">Conseil : avant d'extraire, clic droit sur le zip &gt; Propriétés &gt; cocher « Débloquer » &gt; OK. Windows ne bloquera plus les .bat (voir <a href="#depannage">Dépannage</a>).</span></li>
     <li><strong>Lancer <code>installer\installer.bat</code>.</strong> Il trouve X-Plane 12 et <code>CONCORDE_FXP.acf</code>, puis propose :
@@ -186,7 +188,7 @@
       <tr><td>L1</td><td>SPD KT/MACH</td><td>Vitesse ou Mach de croisière : <code>350/</code>, <code>/0.93</code>, <code>350/0.93</code>, <code>M2.02</code>. <kbd>CLR</kbd> efface : l'avion vole alors au Mach du <strong>COST INDEX</strong>. Une vitesse saisie ici est toujours prioritaire sur le CI.</td></tr>
       <tr><td>L2</td><td>&lt;SIMBRIEF</td><td>Ouvre la page SIMBRIEF.</td></tr>
       <tr><td>L3</td><td>&lt;FICHIERS .FMS</td><td>Liste des plans <code>.fms</code> de X-Plane.</td></tr>
-      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> à <code>200</code>, <strong>100 = vol optimal : M2,05</strong>, ou moins en air chaud si la température au nez atteint 125 °C avant (2 °C sous la TMO de 127 °C). Au-delà de M2,05 le gain de distance par tonne est faible. De 100 à 200 : plus vite, jusqu'au Mach de la TMO 127 °C selon l'air réel (M2,14 à −65 °C, jusqu'à M2,30 en air très froid) ; plus bas = plus lent, jusqu'à M1,80 (CI 0). Affiche le Mach obtenu. <kbd>CLR</kbd> = 100. Touche vide = page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
+      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> à <code>200</code>, <strong>100 = vol optimal : M2,00</strong> (croisière économique de l'abaque TU2B), ou moins en air chaud si la température au nez atteint 125 °C avant (2 °C sous la TMO de 127 °C). Plus vite coûte du carburant (environ +2,5 % à M2,05, +4,5 % à M2,10). De 100 à 200 : plus vite, linéaire jusqu'à <strong>M2,10 (CI 200)</strong>, ou moins si la TMO de 127 °C est atteinte avant ; plus bas = plus lent, jusqu'à M1,80 (CI 0). Affiche le Mach obtenu. <kbd>CLR</kbd> = 100. Touche vide = page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
       <tr><td>L5</td><td>MODE CRZ</td><td>Mode de croisière : <strong>ASCENDANTE</strong> ou <strong>PALIER</strong>. La touche ouvre la page <a href="#p-modecrz">MODE CROISIÈRE</a>.</td></tr>
       <tr><td>L6</td><td>&lt;DEPARTURE</td><td>Piste et SID de départ.</td></tr>
       <tr><td>R1</td><td>FROM/TO</td><td>Départ / arrivée du plan (vert si chargé, orange si vide).</td></tr>
@@ -552,7 +554,7 @@
       <tr><td>OPTIONS METEO</td><td>Alerte turbulence ON / OFF et anticipation (min), seuil LEGERE / MODEREE, ceintures automatiques, météo sur la page VOL, turbulence prévue.</td></tr>
       <tr><td>PROFIL VOL</td><td>VOL MACH : <em>STANDARD</em> (supersonique seulement au-dessus de la mer) ou <em>BYPASS</em> (partout) ; MARGE COTE 15 / 25 / 40 NM ; distances terre / mer de la route.</td></tr>
       <tr><td>INGENIEUR AUTO</td><td>Trim carburant automatique selon la phase (ON / OFF).</td></tr>
-      <tr id="p-optgere"><td>MODE GERE</td><td>POUSSEE GEREE ON / OFF ; GERE (VNAV) ON / OFF ; INVERSEURS AUTO ; <strong>REHEAT AUTO</strong> : réchauffes 1 et 2 allumées à M1,0 en montée, éteintes à M1,7 ; si vous touchez vous-même aux réchauffes, l'AUTO se tait (état PILOTE) jusqu'au sol ; <strong>COPILOTE ALT</strong> ON / OFF (voir <a href="#p-copilote">Copilote ALT</a>). ; <strong>PA SELON VITESSE</strong> ON / OFF : inclinaison maximale du pilote automatique selon le Mach (30° à basse vitesse, 25° en subsonique haut, 20° en supersonique), réglable à droite (<code>30/25/20</code>) ; un message s'affiche à chaque changement ; <strong>ROLL PREDICTION</strong> ON / OFF et <strong>PRED SUB/SUP</strong> (<code>10/17</code>) : anticipation du roulis du pilote automatique selon le Mach (voir <a href="#pilote-auto">Pilote automatique</a>).</td></tr>
+      <tr id="p-optgere"><td>MODE GERE</td><td>POUSSEE GEREE ON / OFF ; GERE (VNAV) ON / OFF ; INVERSEURS AUTO ; <strong>REHEAT AUTO</strong> : réchauffes 1 et 2 allumées à M1,0 en montée, éteintes à M1,7 ; si vous touchez vous-même aux réchauffes, l'AUTO se tait (état PILOTE) jusqu'au sol ; <strong>COPILOTE ALT</strong> ON / OFF (voir <a href="#p-copilote">Copilote ALT</a>). ; <strong>PA SELON VITESSE</strong> (affiche <code>PLUGIN</code>) : depuis la V1.31 l'inclinaison maximale est réglée par le plugin, <strong>30° partout</strong> ; la ligne <strong>ROLL PREDICTION</strong> n'a plus d'effet (valeur de l'ACF gardée, voir <a href="#pilote-auto">Pilote automatique</a>).</td></tr>
       <tr><td colspan="2"><strong>OPTIONS 2/2</strong></td></tr>
       <tr><td>CREW VOICE</td><td>Voix ON / OFF, son 3D, choix des voix du copilote et de l'ingénieur, volume 0 à 100 %, écoute.</td></tr>
       <tr><td>SONS</td><td>Alertes sonores ON / OFF.</td></tr>
@@ -699,12 +701,8 @@
 <!-- SECTION: PILOTE_AUTO -->
 <section id="pilote-auto">
   <h2>Pilote automatique</h2>
-  <p><code>installer.bat</code> modifie aussi <strong>10 réglages</strong> du pilote automatique dans <code>CONCORDE_FXP.acf</code> (lignes <code>acf/_ott_*</code> : réponse en vitesse, en roulis et en tangage). Ce sont les réglages sur lesquels s'appuient les calculs du MCDU (mode GERE). Depuis la V1.1, ils sont inclus dans l'installation (plus de <code>installer_pilote_auto.bat</code>) ; la désinstallation (choix 4) les remet comme l'original. Valeurs avant / après : <code>installer\LISTE_DES_MODIFICATIONS.txt</code>.</p>
-  <p>En vol, le plugin adapte deux réglages selon le Mach, chacun réglable <strong>ON / OFF</strong> dans <a href="#p-optgere">OPTIONS &gt; MODE GERE</a> (mémorisé, même sans afficher le MCDU) :</p>
-  <ul>
-    <li><strong>PA SELON VITESSE</strong> : inclinaison maximale 30° à basse vitesse, 25° en subsonique haut, 20° en supersonique.</li>
-    <li><strong>ROLL PREDICTION</strong> : anticipation du roulis : valeur d'origine sous M0,60, 10 à M0,95, 17 au-dessus de M1,60 (réglable <code>PRED SUB/SUP</code>). Au sol, la valeur d'origine est remise. Si vous changez vous-même la roll prediction dans la fenêtre des constantes d'X-Plane, le plugin n'y touche plus jusqu'au prochain sol. <em>Expérimental</em> : en cas de doute, mettez OFF.</li>
-  </ul>
+  <p>L'installation modifie aussi <strong>11 réglages</strong> du pilote automatique dans <code>CONCORDE_FXP.acf</code> (lignes <code>acf/_ott_*</code> : réponse en vitesse, en roulis et en tangage). Depuis la V1.31, le roulis est réglé comme un A330 (plus réactif) et le tangage est plus précis. Ces valeurs apparaissent dans la fenêtre des constantes du pilote automatique d'X-Plane (case « constantes personnalisées » cochée). La désinstallation les remet comme l'original. Valeurs avant / après : <code>installer\LISTE_DES_MODIFICATIONS.txt</code>.</p>
+  <p>En vol, le plugin règle l'<strong>inclinaison maximale à 30°</strong> partout (mode puriste compris). Depuis la V1.31, la roll prediction n'est plus changée selon le Mach : la valeur de l'ACF est gardée.</p>
 </section>
 <!-- FIN: PILOTE_AUTO -->
 
@@ -766,11 +764,12 @@
     <tr><td>V1.11</td><td>24/11/2026</td><td>Correction : pages OPTIONS et GERE inutilisables en V1.1.</td></tr>
     <tr><td>V1.2</td><td>27/11/2026</td><td><strong>Mode puriste (sans MCDU)</strong> dans le menu Plugins &gt; Concorde_NGR, avec voyant TMO ; MAX CLIMB du pilote automatique Colimata de nouveau fonctionnel ; menu du plugin en français ou en anglais selon la langue d'X-Plane.</td></tr>
     <tr><td>V1.3</td><td>01/12/2026</td><td><strong>Approche RNAV gérée</strong> (choix AUTO, échelle RNP, finale sur la pente VPA) ; <strong>abaque de croisière</strong> et <strong>carton atterrissage</strong> (norme Air France) dans le menu du plugin ; <strong>barber poles</strong> des anémomètres et machmètres = limite la plus restrictive (VMO, TMO avec l'air réel, M2,40) ; Mach max de l'avion 2,305 ; consommation recalée sur le manuel Air France (croisière, réchauffe, accélération transsonique, montée) ; croisière ascendante qui suit le niveau du manuel ; mode puriste : MAX CLIMB / MAX CRUISE pilotés par le plugin avec gaz visibles (Mach 2,04 au niveau TU2B) ; FUEL PRED selon la règle Air France (réserve 12,4 t) ; VAPP norme Air France et page PERF APPR aux chiffres du carton atterrissage ; plein de carburant en un seul appui ; fausses alarmes Colimata au-delà de M2,04 / M2,08 supprimées.</td></tr>
+    <tr><td>V1.31</td><td>02/12/2026</td><td><strong>Nouvel installateur <code>Concorde_NGR_installer.bat</code></strong> (installation, mise à jour des seuls fichiers changés depuis GitHub, désinstallation) ; <strong>pilote automatique</strong> : roulis type A330 et tangage plus précis (réglages de l'ACF), inclinaison 30° partout ; abaque : ligne VENT (niveau conseillé selon le vent) ; montée supersonique gérée limitée à 4 000 ft/min, croisière ascendante à 1 500 ft/min ; le COST INDEX ne choisit plus le niveau ; <strong>COST INDEX 100 = M2,00, 200 = M2,10</strong>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.3 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.31 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
 </body>
 </html>

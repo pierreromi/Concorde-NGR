@@ -74,7 +74,7 @@ Sur l'abaque, votre trace doit rejoindre la courbe du manuel.
 ------------------------------------
 1. MAX CRUISE s'enclenche automatiquement a la fin de MAX CLIMB.
 2. Le plugin tient au maximum Mach 2,04 dans les meilleures conditions ; sinon, selon la temperature, la masse et l'altitude, la vitesse s'adapte pour voler a la meilleure distance par tonne (vitesse x finesse / consommation).
-   Sur le Concorde, voler vite est l'economie : grace aux entrees d'air et au rendement de l'Olympus, on parcourt environ 57 NM par tonne a M2 contre 23 a M0,95 ; au-dela de ~M2,05 le gain devient faible.
+   Sur le Concorde, voler vite est l'economie : grace aux entrees d'air et au rendement de l'Olympus, on parcourt environ 57 NM par tonne a M2 contre 23 a M0,95 ; au-dela de M2,00 la consommation augmente (environ +2,5 % a M2,05).
    Pourquoi Mach 2,04 , au-dela, l'echauffement cinetique depasse la TMO de 127 degres C au nez ; la structure en aluminium ne doit pas chauffer davantage. En air chaud, la limite est atteinte plus tot, donc le Mach est plus bas.
    mais vous pouvez adapter votre vitesse si la TMO n'est pas atteinte mach 2.04 est une sécurité ,(pour cela coupé max cruise et géré cela sur le panneau du pilote automatique,max climb va poursuivre sa montée.
 3. L'avion suit le niveau de croisiere ascendante du TU2B : il monte doucement en s'allegeant (typiquement du FL500 au FL580).

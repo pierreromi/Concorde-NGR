@@ -52,15 +52,15 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - User manual</h1>
-  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.3</strong> · 1 Dec 2026</div>
+  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.31</strong> · 2 Dec 2026</div>
   <div class="lang"><a href="NOTICE_FR.html">Français</a><a class="on" href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Beta version.</strong> Concorde NGR V1.3 is still being tested: there are certainly some errors left. Please report them on Discord (#bug-reports) with your Log.txt.
+  <strong>⚠️ Beta version.</strong> Concorde NGR V1.31 is still being tested: there are certainly some errors left. Please report them on Discord (#bug-reports) with your Log.txt.
   <ul>
     <li><strong>Managed RNAV approach: in testing.</strong> It works, but a few small issues are known; they will be fixed in the next versions. For a critical approach, prefer the ILS.</li>
-    <li><strong>Installation: <code>installer.bat</code>.</strong> As long as Concorde NGR is in beta, install and uninstall with <code>installer.bat</code>.</li>
+    <li><strong>Installation and updates: <code>Concorde_NGR_installer.bat</code></strong> (new in V1.31, see <a href="#installation">Installation</a>). <code>installer.bat</code> is still available to install without Internet.</li>
   </ul>
 </div>
 <!-- FIN: AVERTISSEMENT_BETA -->
@@ -107,6 +107,8 @@
   <h2>Installation</h2>
   <p><strong>Requirements:</strong> X-Plane 12.4.4 or later only, Windows 64-bit, Colimata Concorde FXP version 3.53. <strong>X-Plane must be closed</strong> during installation.</p>
   <p><strong>Not compatible with X-Plane 11</strong> (the plugin uses the X-Plane 12 interface, and the required Concorde FXP v3.53 is an X-Plane 12 aircraft).</p>
+  <div class="box ok"><strong>New (V1.31): <code>Concorde_NGR_installer.bat</code></strong> installs, <strong>updates</strong> and uninstalls. It downloads the version from GitHub and takes <strong>only the files that changed</strong> (each file is checked before it replaces the old one). This single file is enough: for each new version, run it again and choose 1. Unlike Skunkcrafts, it also updates the ACF and the cockpit: it rebuilds the ACF from the original backup (<code>.originalconcorde</code>) and keeps a copy of the previous ACF (<code>.ngr_avant_maj</code>). The manual goes into <code>Concorde_NGR_documents</code>, next to it.</div>
+  <p class="muted">Without Internet, <code>installer\installer.bat</code> (below) installs the content of the zip.</p>
   <ol class="steps">
     <li><strong>Extract</strong> the whole zip into a separate folder (not directly into X-Plane).<br><span class="muted">Tip: before extracting, right-click the zip &gt; Properties &gt; tick "Unblock" &gt; OK. Windows will no longer block the .bat files (see <a href="#depannage">Troubleshooting</a>).</span></li>
     <li><strong>Run <code>installer\installer.bat</code>.</strong> It finds X-Plane 12 and <code>CONCORDE_FXP.acf</code>, then offers:
@@ -186,7 +188,7 @@
       <tr><td>L1</td><td>SPD KT/MACH</td><td>Cruise speed or Mach: <code>350/</code>, <code>/0.93</code>, <code>350/0.93</code>, <code>M2.02</code>. <kbd>CLR</kbd> clears it: the aircraft then flies the <strong>COST INDEX</strong> Mach. A speed entered here always has priority over the CI.</td></tr>
       <tr><td>L2</td><td>&lt;SIMBRIEF</td><td>Opens the SIMBRIEF page.</td></tr>
       <tr><td>L3</td><td>&lt;FMS FILES</td><td>List of X-Plane <code>.fms</code> plans.</td></tr>
-      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> to <code>200</code>, <strong>100 = optimal flight: M2.05</strong>, or less in warm air if the nose temperature reaches 125 °C first (2 °C below the 127 °C TMO). Above M2.05 the gain in distance per tonne is small. From 100 to 200: faster, up to the 127 °C TMO Mach from the real air (M2.14 at −65 °C, up to M2.30 in very cold air); lower = slower, down to M1.80 (CI 0). Shows the resulting Mach. <kbd>CLR</kbd> = 100. Empty key = <a href="#p-modecrz">CRUISE MODE</a> page.</td></tr>
+      <tr><td>L4</td><td>COST INDEX</td><td><code>0</code> to <code>200</code>, <strong>100 = optimal flight: M2.00</strong> (economy cruise of the TU2B chart), or less in warm air if the nose temperature reaches 125 °C first (2 °C below the 127 °C TMO). Faster costs fuel (about +2.5 % at M2.05, +4.5 % at M2.10). From 100 to 200: faster, linear up to <strong>M2.10 (CI 200)</strong>, or less if the 127 °C TMO is reached first; lower = slower, down to M1.80 (CI 0). Shows the resulting Mach. <kbd>CLR</kbd> = 100. Empty key = <a href="#p-modecrz">CRUISE MODE</a> page.</td></tr>
       <tr><td>L5</td><td>CRZ MODE</td><td>Cruise mode: <strong>CRUISE CLIMB</strong> or <strong>LEVEL</strong>. The key opens the <a href="#p-modecrz">CRUISE MODE</a> page.</td></tr>
       <tr><td>L6</td><td>&lt;DEPARTURE</td><td>Departure runway and SID.</td></tr>
       <tr><td>R1</td><td>FROM/TO</td><td>Plan departure / arrival (green when loaded, orange when empty).</td></tr>
@@ -552,7 +554,7 @@
       <tr><td>WEATHER OPTIONS</td><td>Turbulence alert ON / OFF and lead time (min), threshold LIGHT / MODERATE, automatic seat belts, weather on the VOL page, forecast turbulence.</td></tr>
       <tr><td>FLIGHT PROFILE</td><td>VOL MACH: <em>STANDARD</em> (supersonic only over the sea) or <em>BYPASS</em> (everywhere); COAST MARGIN 15 / 25 / 40 NM; land / sea distances of the route.</td></tr>
       <tr><td>AUTO ENGINEER</td><td>Automatic fuel trim by flight phase (ON / OFF).</td></tr>
-      <tr id="p-optgere"><td>MANAGED MODE</td><td>MANAGED THRUST ON / OFF; GERE (VNAV) ON / OFF; AUTO REVERSERS; <strong>REHEAT AUTO</strong>: reheats 1 and 2 on at M1.0 in the climb, off at M1.7; if you touch the reheats yourself, AUTO stays quiet (PILOT state) until on the ground; <strong>COPILOT ALT</strong> ON / OFF (see <a href="#p-copilote">Copilot ALT</a>).; <strong>AP BY SPEED</strong> ON / OFF: autopilot maximum bank angle from the Mach (30° at low speed, 25° high subsonic, 20° supersonic), adjustable on the right (<code>30/25/20</code>); a message is shown at each change; <strong>ROLL PREDICTION</strong> ON / OFF and <strong>PRED SUB/SUP</strong> (<code>10/17</code>): autopilot roll anticipation from the Mach (see <a href="#pilote-auto">Autopilot</a>).</td></tr>
+      <tr id="p-optgere"><td>MANAGED MODE</td><td>MANAGED THRUST ON / OFF; GERE (VNAV) ON / OFF; AUTO REVERSERS; <strong>REHEAT AUTO</strong>: reheats 1 and 2 on at M1.0 in the climb, off at M1.7; if you touch the reheats yourself, AUTO stays quiet (PILOT state) until on the ground; <strong>COPILOT ALT</strong> ON / OFF (see <a href="#p-copilote">Copilot ALT</a>).; <strong>AP BY SPEED</strong> (shows <code>PLUGIN</code>): since V1.31 the maximum bank is set by the plugin, <strong>30° everywhere</strong>; the <strong>ROLL PREDICTION</strong> line no longer has any effect (ACF value kept, see <a href="#pilote-auto">Autopilot</a>).</td></tr>
       <tr><td colspan="2"><strong>OPTIONS 2/2</strong></td></tr>
       <tr><td>CREW VOICE</td><td>Voice ON / OFF, 3D sound, first officer and engineer voices, volume 0 to 100 %, listen.</td></tr>
       <tr><td>SOUND</td><td>Audio alerts ON / OFF.</td></tr>
@@ -699,12 +701,8 @@
 <!-- SECTION: PILOTE_AUTO -->
 <section id="pilote-auto">
   <h2>Autopilot</h2>
-  <p><code>installer.bat</code> also changes <strong>10 autopilot settings</strong> in <code>CONCORDE_FXP.acf</code> (<code>acf/_ott_*</code> lines: speed, roll and pitch response). The MCDU calculations (MANAGED mode) rely on them. Since V1.1 they are part of the installation (no more <code>installer_pilote_auto.bat</code>); uninstall (choice 4) puts them back as in the original. Values before / after: <code>installer\LIST_OF_CHANGES.txt</code>.</p>
-  <p>In flight, the plugin adapts two settings to the Mach number, each switchable <strong>ON / OFF</strong> in <a href="#p-optgere">OPTIONS &gt; MANAGED MODE</a> (remembered, even without showing the MCDU):</p>
-  <ul>
-    <li><strong>AP BY SPEED</strong>: maximum bank 30° at low speed, 25° high subsonic, 20° supersonic.</li>
-    <li><strong>ROLL PREDICTION</strong>: roll anticipation: original value below M0.60, 10 at M0.95, 17 above M1.60 (adjustable <code>PRED SUB/SUP</code>). On the ground the original value is restored. If you change the roll prediction yourself in X-Plane's autopilot constants window, the plugin leaves it alone until the next landing. <em>Experimental</em>: if in doubt, set it OFF.</li>
-  </ul>
+  <p>The installation also changes <strong>11 autopilot settings</strong> in <code>CONCORDE_FXP.acf</code> (<code>acf/_ott_*</code> lines: speed, roll and pitch response). Since V1.31, roll is tuned like an A330 (more responsive) and pitch is more precise. These values show in X-Plane's autopilot constants window ("custom constants" box ticked). Uninstall puts them back as in the original. Values before / after: <code>installer\LIST_OF_CHANGES.txt</code>.</p>
+  <p>In flight, the plugin sets the <strong>maximum bank to 30°</strong> everywhere (purist mode included). Since V1.31 the roll prediction is no longer changed with the Mach number: the ACF value is kept.</p>
 </section>
 <!-- FIN: PILOTE_AUTO -->
 
@@ -766,11 +764,12 @@
     <tr><td>V1.11</td><td>24 Nov 2026</td><td>Fix: OPTIONS and MANAGED pages not working in V1.1.</td></tr>
     <tr><td>V1.2</td><td>27 Nov 2026</td><td><strong>Purist mode (no MCDU)</strong> in the Plugins &gt; Concorde_NGR menu, with a TMO light; Colimata autopilot MAX CLIMB working again; plugin menu in English or French, following the X-Plane language.</td></tr>
     <tr><td>V1.3</td><td>1 Dec 2026</td><td><strong>Managed RNAV approach</strong> (AUTO choice, RNP scale, final on the VPA path); <strong>cruise chart</strong> and <strong>landing card</strong> (Air France standard) in the plugin menu; airspeed and Mach indicator <strong>barber poles</strong> = most restrictive limit (VMO, TMO with the real air, M2.40); aircraft max Mach 2.305; fuel burn matched to the Air France manual (cruise, reheat, transonic acceleration, climb); cruise-climb following the manual level; purist mode: MAX CLIMB / MAX CRUISE flown by the plugin with visible thrust (Mach 2.04 at the TU2B level); FUEL PRED with the Air France rule (12.4 t reserve); Air France VAPP and PERF APPR page with the landing card figures; full fuel load in a single press; false Colimata alarms above M2.04 / M2.08 removed.</td></tr>
+    <tr><td>V1.31</td><td>2 Dec 2026</td><td><strong>New installer <code>Concorde_NGR_installer.bat</code></strong> (install, update of the changed files only from GitHub, uninstall); <strong>autopilot</strong>: A330-like roll and more precise pitch (ACF settings), 30° bank everywhere; chart: WIND line (advised level from the wind); managed supersonic climb limited to 4,000 ft/min, cruise climb to 1,500 ft/min; the COST INDEX no longer chooses the level; <strong>COST INDEX 100 = M2.00, 200 = M2.10</strong>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.3 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.31 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
 </body>
 </html>

@@ -65,7 +65,7 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 ----------------------------
 1. MAX CRUISE engages automatically at the end of MAX CLIMB.
 2. The plugin holds at most Mach 2.04 in the best conditions; otherwise, depending on temperature, weight and altitude, the speed adapts to fly at the best distance per tonne (speed x lift-to-drag / fuel burn).
-   On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above ~M2.05 the gain becomes small.
+   On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above M2.00 fuel burn increases (about +2.5 % at M2.05).
    Why: beyond Mach 2.04, kinetic heating exceeds the 127 degC TMO at the nose; the aluminium structure must not get any hotter. In warm air the limit is reached earlier, so the Mach is lower.
 3. Mach 2.04 is a safety margin: you may adapt your speed if the TMO is not reached. To do so, switch MAX CRUISE off and manage the speed on the autopilot panel; MAX CLIMB will carry on climbing.
 4. The aircraft follows the TU2B cruise-climb level: it climbs slowly as it gets lighter (typically FL500 to FL580).

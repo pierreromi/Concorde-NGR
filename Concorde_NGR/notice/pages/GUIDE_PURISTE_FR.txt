@@ -20,7 +20,8 @@ Activer : Plugins > Concorde_NGR > Mode puriste (sans MCDU). La coche agit tout 
    Pourquoi : le carburant est reparti pour placer le centre de gravite a la bonne position pour la rotation et la montee initiale.
 4. Engine rating sur TAKE-OFF (TO).
    Pourquoi : les moteurs sont autorises a leur poussee maximale de decollage.
-5. Vitesses de decollage : V1 / VR / V2 selon la masse (outils Colimata).
+5. Carton decollage (Plugins > Concorde_NGR > Afficher / masquer le carton decollage) : V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim.
+   Explications completes, tables Air France et exemple reel : notice\pages\CARTON_DECOLLAGE_FR.html
 6. Demarrage des moteurs : procedure Colimata (panneau mecanicien).
 7. Ouvrez les deux fenetres utiles (Plugins > Concorde_NGR) :
    - Abaque de croisiere : votre feuille de route en supersonique ;

@@ -19,7 +19,8 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 3. CG mode on GROUND.
 4. Engine rating on TAKE-OFF (TO).
    Why: the engines are cleared to their maximum take-off thrust.
-5. Take-off speeds: V1 / VR / V2 for the weight (Colimata tools).
+5. Take-off card (Plugins > Concorde_NGR > Show / hide take-off card): V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim.
+   Full explanations, Air France tables and a real example: notice\pages\CARTON_DECOLLAGE_EN.html
 6. Engine start: Colimata procedure (engineer panel).
 7. Open the two useful windows (Plugins > Concorde_NGR): cruise chart (your supersonic road map) and landing card (to prepare for the destination).
 

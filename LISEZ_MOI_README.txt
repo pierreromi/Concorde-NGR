@@ -1,7 +1,7 @@
 CONCORDE NGR - LISEZ-MOI (francais)                                   English below
 ====================================
 
-!!! VERSION BETA (V1.31) : encore en phase de test, il reste certainement des erreurs.
+!!! VERSION BETA (V1.4) : encore en phase de test, il reste certainement des erreurs.
     Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
     - Approche RNAV geree : EN TEST. Elle fonctionne, mais quelques petits problemes sont connus ;
       ils seront corriges dans les prochaines versions. Pour une approche critique, preferez l'ILS.
@@ -18,7 +18,7 @@ NOUVEAU (V1.31) : installer\Concorde_NGR_Installer.exe installe, MET A JOUR et d
    Il telecharge la version depuis GitHub et ne prend que les fichiers qui ont change (chacun verifie).
    Ce seul fichier suffit : a chaque nouvelle version, le relancer et cliquer METTRE A JOUR. Il met aussi a jour
    l'ACF et le cockpit (refaits depuis la sauvegarde .originalconcorde, ACF precedent garde en
-   .ngr_avant_maj), ce que Skunkcrafts ne fait pas. La notice va dans Concorde_NGR_documents.
+   .ngr_avant_maj), ce que Skunkcrafts ne fait pas. La notice va dans X-Plane 12\Resources\plugins\Concorde_NGR\notice.
 
 Sans Internet (contenu du zip) :
 1. Extraire tout le zip dans un dossier (pas directement dans X-Plane).
@@ -30,7 +30,7 @@ Sans Internet (contenu du zip) :
      Concorde_NGR dans X-Plane 12\Resources\plugins : repondre O.
    Il regle aussi le pilote automatique (11 reglages, plus de installer_pilote_auto.bat depuis la V1.1).
 3. Demarrer X-Plane, charger le Concorde FXP, batterie 1 ou 2 sur ON : le MCDU s'allume.
-4. Notice d'emploi : ouvrir notice\NOTICE_FR.html dans un navigateur (premier vol + toutes les pages).
+4. Notice d'emploi : ouvrir Concorde_NGR\notice\NOTICE.html dans un navigateur (une fois installe : X-Plane 12\Resources\plugins\Concorde_NGR\notice) (premier vol + toutes les pages).
 
 MODE PURISTE (V1.2) : Plugins > Concorde_NGR > Mode puriste (sans MCDU). Vol sans MCDU (CIVA INS et
 carburant a la main) en gardant poussee, trainee et consommation NGR ; voyant TMO = master caution
@@ -53,7 +53,7 @@ a condition de citer "Concorde NGR - Pierre Romi".
 CONCORDE NGR - README (English)
 ===============================
 
-!!! BETA VERSION (V1.31): still being tested, there are certainly some errors left.
+!!! BETA VERSION (V1.4): still being tested, there are certainly some errors left.
     Please report them on Discord (#bug-reports) with your Log.txt.
     - Managed RNAV approach: IN TESTING. It works, but a few small issues are known;
       they will be fixed in the next versions. For a critical approach, prefer the ILS.
@@ -70,7 +70,7 @@ NEW (V1.31): installer\Concorde_NGR_Installer.exe installs, UPDATES and uninstal
    It downloads the version from GitHub and takes only the files that changed (each one checked).
    This single file is enough: for each new version, run it again and click UPDATE. It also updates
    the ACF and the cockpit (rebuilt from the .originalconcorde backup, previous ACF kept as
-   .ngr_avant_maj), which Skunkcrafts does not do. The manual goes into Concorde_NGR_documents.
+   .ngr_avant_maj), which Skunkcrafts does not do. The manual goes into X-Plane 12\Resources\plugins\Concorde_NGR\notice.
 
 Without Internet (zip content):
 1. Extract the whole zip into a folder (not directly into X-Plane).
@@ -82,7 +82,7 @@ Without Internet (zip content):
      plugin into X-Plane 12\Resources\plugins: answer Y.
    It also sets the autopilot (11 settings, no more installer_pilote_auto.bat since V1.1).
 3. Start X-Plane, load the Concorde FXP, battery 1 or 2 ON: the MCDU powers up.
-4. User manual: open notice\NOTICE_EN.html in a web browser (first flight + every page).
+4. User manual: open Concorde_NGR\notice\NOTICE.html in a web browser (once installed: X-Plane 12\Resources\plugins\Concorde_NGR\notice) (first flight + every page).
 
 PURIST MODE (V1.2): Plugins > Concorde_NGR > Purist mode (no MCDU). Fly without the MCDU (CIVA INS and
 fuel by hand) while keeping NGR thrust, drag and fuel burn; TMO light = orange master caution above

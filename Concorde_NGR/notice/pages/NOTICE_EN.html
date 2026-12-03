@@ -44,34 +44,42 @@
   figure img{ display:block; max-width:420px; width:100%; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:10px; }
   figcaption{ color:var(--dim); font-size:13px; margin-top:6px; text-align:center; }
   .page{ display:grid; gap:18px; grid-template-columns:minmax(0,1fr) minmax(0,420px); align-items:start; }
+  a{ color:var(--acc); } a:visited{ color:#9ad8f5; }   /* 03/12 : liens lisibles sur fond noir */
   .todo{ color:var(--o); font-style:italic; }
   @media (max-width:760px){ .page{ grid-template-columns:1fr; } }
   @media (max-width:560px){ body{ padding:0 14px 50px; } h1{ font-size:23px; } }
+  /* 03/12 : arriere-plan = image d'accueil NGR assombrie, fixe */
+  body{ background:linear-gradient(180deg, rgba(8,12,18,.72) 0%, rgba(8,12,18,.88) 380px, rgba(8,12,18,.93) 100%), url("images/fond_ngr.jpg") center top / cover no-repeat fixed; }
 </style>
 </head>
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - User manual</h1>
-  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.31</strong> · 2 Dec 2026</div>
+  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.4</strong> · 3 Dec 2026</div>
   <div class="lang"><a href="NOTICE_FR.html">Français</a><a class="on" href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Beta version.</strong> Concorde NGR V1.31 is still being tested: there are certainly some errors left. Please report them on Discord (#bug-reports) with your Log.txt.
+  <strong>⚠️ Beta version.</strong> Concorde NGR V1.4 is still being tested: there are certainly some errors left. Please report them on Discord (#bug-reports) with your Log.txt.
   <ul>
     <li><strong>Managed RNAV approach: in testing.</strong> It works, but a few small issues are known; they will be fixed in the next versions. For a critical approach, prefer the ILS.</li>
     <li><strong>Installation and updates: <code>Concorde_NGR_Installer.exe</code></strong> (new in V1.31, see <a href="#installation">Installation</a>). <code>installer.bat</code> is still available to install without Internet.</li>
   </ul>
 </div>
 <!-- FIN: AVERTISSEMENT_BETA -->
+<!-- SECTION: BANDEAU_PURISTE (03/12/2026, V1.4) -->
+<div class="box ok" style="max-width:980px;margin:12px auto">
+  <strong>✈️ Purist mode (no MCDU).</strong> Concorde NGR also has a <strong>purist mode</strong>, made for those who do not want the MCDU: CIVA INS navigation by hand, fuel, CG and cards like the crews of the time. If that is you, it is best to read <a href="PURISTE_EN.html"><strong>the purist mode manual</strong></a> (step-by-step flight guide, cruise chart, take-off card, landing card).
+</div>
+<!-- FIN: BANDEAU_PURISTE -->
 <nav class="toc">
   <a href="#premier-vol">First flight</a>
   <a href="#installation">Installation</a>
   <a href="#ecran">Screen and keys</a>
   <a href="#pages">The pages</a>
   <a href="#sommeil">Sleep</a>
-  <a href="#puriste">Purist mode</a>
-  <a href="#fenetres-plugin">Chart and landing card</a>
+  <a href="PURISTE_EN.html">Purist mode</a>
+  <a href="PURISTE_EN.html#fenetres-plugin">Chart and cards</a>
   <a href="#surveillance-fms">FMS watch</a>
   <a href="#pilote-auto">Autopilot</a>
   <a href="#ecran-cockpit">Cockpit screen</a>
@@ -584,100 +592,20 @@
 </section>
 <!-- FIN: SOMMEIL -->
 <!-- SECTION: MODE_PURISTE -->
+<!-- 03/12/2026: the content (purist mode + step-by-step guide) is in PURISTE_EN.html; only a pointer here -->
 <section id="puriste">
   <h2>Purist mode (no MCDU)</h2>
-  <p>Fly like the original crews: <strong>CIVA INS</strong> navigation entered by hand (9 waypoints) and fuel managed by yourself, <strong>without the MCDU</strong>, while keeping the Concorde NGR physics (thrust, drag, fuel burn, lift-to-drag).</p>
-  <ul>
-    <li><strong>Turn on:</strong> <em>Plugins &gt; Concorde_NGR &gt; Purist mode (no MCDU)</em>. The tick applies <strong>at once</strong>, no X-Plane restart, and is remembered for the next flights. Untick: the MCDU comes back about 5 s later.</li>
-    <li><strong>What goes away:</strong> the MCDU screen and window and all its functions (SimBrief, F-PLN, MANAGED mode, fuel, checklists, voices, ND, JETTISON).</li>
-    <li><strong>What stays active:</strong> real thrust, drag, realistic fuel burn, simulated automatic CG, pitch damper, VMO / TMO limits on the gauges (barber poles), nose temperature, roll prediction.</li>
-    <li><strong>TMO light:</strong> the orange master caution (captain and first officer) comes on when the nose temperature exceeds <strong>127 °C</strong> and goes off below 126 °C. No voice.</li>
-  </ul>
-  <div class="box"><strong>MAX CLIMB / MAX CRUISE (V1.3):</strong> with AP1 or AP2 engaged, above <strong>M1.0</strong>, the plugin flies instead of Colimata, with the MCDU law. Autothrottles AT1/AT2 are switched off and <strong>the plugin moves the throttles</strong> (visible thrust; reheat is never touched).<br><strong>MAX CLIMB</strong> (supersonic): full thrust, climb at the limit speed (VMO / TMO) up to the TU2B cruise Mach (M2.00 at most), V/S up to 3,000 ft/min (5,000 above M1.7). Below M1.0, MAX CLIMB stays Colimata's.<br><strong>MAX CRUISE</strong>: Mach 2.04 (or the TU2B Mach in warm air), at the <strong>TU2B cruise-climb level</strong> for the weight and the temperature.<br><strong>Taking over:</strong> move a throttle or the stick, or press V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND: the plugin lets go and switches AT1/AT2 back on. Press MAX CLIMB / MAX CRUISE again to resume.</div>
-  <h3 id="guide-puriste">Purist flight guide, step by step</h3>
-  <p>You manage navigation yourself (CIVA INS, 9 waypoints entered by hand, or your Garmin G1000 GPS), fuel, <strong>CG</strong> and <strong>engine rating</strong>. For each step: what to do, and <em>why</em>. (Same text: <code>notice\GUIDE_PURISTE_EN.txt</code>.)</p>
-  <h3>1. On the ground</h3>
-  <ol class="steps">
-    <li><strong>Flight plan</strong>: prepare the route, then enter the waypoints in the CIVA INS (9 at most: take the main ones, enter the rest in flight), or in your Garmin G1000 GPS.<br><span class="muted">Why: that was the method of the time; the INS only knew what the crew gave it.</span></li>
-    <li><strong>Fuel</strong>: load it yourself. Trip + Air France reserve <strong>12.4 t</strong> (alternate 6.0 t + 30 min holding 6.4 t) + taxi (~1 t). Maximum capacity 95 t.<br><span class="muted">Why: Concorde burns a lot at low altitude and subsonic; an unexpected hold or diversion quickly costs several tonnes.</span></li>
-    <li><strong>CG mode on GROUND.</strong></li>
-    <li><strong>Engine rating on TAKE-OFF (TO).</strong><br><span class="muted">Why: the engines are cleared to their maximum take-off thrust.</span></li>
-    <li><strong>Take-off speeds</strong>: V1 / VR / V2 for the weight (Colimata tools).</li>
-    <li><strong>Engine start</strong>: Colimata procedure (engineer panel).</li>
-    <li>Open the two useful windows (<em>Plugins &gt; Concorde_NGR</em>): <strong>cruise chart</strong> (your supersonic road map) and <strong>landing card</strong> (to prepare for the destination).</li>
-  </ol>
-  <h3>2. Take-off and subsonic climb</h3>
-  <ol class="steps">
-    <li><strong>CG mode on TAKE OFF</strong>, then take-off with <strong>reheat on</strong>, hand flown.<br><span class="muted">Why: the fuel is distributed to put the centre of gravity in the right place for rotation and initial climb; the delta wing gives little lift at low speed, a lot of thrust is needed to take off within a reasonable runway length.</span></li>
-    <li>After take-off: <strong>reheat off</strong>, autopilot <strong>AP1 or AP2</strong> engaged.<br><span class="muted">Why: reheat almost doubles the fuel burn; switching it off also reduces departure noise.</span></li>
-    <li><strong>Engine rating (TAKE-OFF / FLIGHT selector): from TAKE-OFF to FLIGHT</strong>, and the CLIMB / CRUISE selector on <strong>CLIMB</strong>.<br><span class="muted">Why: take-off thrust is only allowed for a few minutes; FLIGHT with CLIMB gives maximum continuous climb thrust.</span></li>
-    <li><strong>CG mode on FLIGHT</strong>, once the aircraft is in a stable climb, gear up.<br><span class="muted">Why: this mode will move the CG aft in supersonic flight (see MAX CRUISE).</span></li>
-    <li>Below FL100: <strong>250 kt</strong> (sometimes 280 kt: check with ATC). Above, climb towards the displayed limit speed, watching the barber poles.<br><span class="muted">Why: 250 kt is the regulatory limit below FL100; above it, the less time spent low, the less fuel burnt.</span></li>
-    <li>Subsonic: the Colimata autothrottles (AT1/AT2) work as usual.</li>
-  </ol>
-  <h3>3. Transonic acceleration (the most delicate phase)</h3>
-  <ol class="steps">
-    <li><strong>Level off around FL290</strong>: a good compromise.<br><span class="muted">Why: lower, the dense air means too much drag and fuel burn; higher, the engines have less thrust margin to break through. FL290 gives the best thrust-over-drag margin.</span></li>
-    <li><strong>Reheat on</strong>, full throttle, <strong>level</strong>.<br><span class="muted">Why: between M0.95 and M1.2 the wave drag peaks (the “sound barrier”). Reheat gives the extra thrust to get through. Level, all the thrust goes into acceleration.</span></li>
-    <li><strong>Master the transonic crossing</strong>: stay level and let it accelerate until stabilised around <strong>M1.3 – M1.5</strong>.<br><span class="muted">Why: until the drag peak is passed the thrust margin is small. Climb too early and the aircraft loses its speed and may fall back subsonic: the acceleration fuel is wasted.</span></li>
-  </ol>
-  <h3>4. MAX CLIMB (supersonic climb)</h3>
-  <ol class="steps">
-    <li>With AP1 or AP2 engaged, press <strong>MAX CLIMB</strong> when the aircraft is <strong>above M1.3, stabilised level</strong>.</li>
-    <li>The plugin takes over: it switches AT1/AT2 off and <strong>moves the throttles itself</strong> (you see the thrust levers move); full thrust, climb at the limit speed (VMO or TMO); V/S up to 3,000 ft/min (5,000 above M1.7); it does not exceed the manual cruise Mach (M2.00 at most, less in warm air).<br><span class="muted">Why: like Air France: flying along the VMO gives the fastest and most economical climb.</span></li>
-    <li>Around <strong>M1.70: reheat off</strong>. The plugin never touches the reheat: it is your job.<br><span class="muted">Why: from there the air intakes and the Olympus engines are very efficient; dry thrust is enough and reheat would only burn fuel.</span></li>
-    <li>Around <strong>M1.80 – M1.90: CLIMB / CRUISE selector on CRUISE</strong>.<br><span class="muted">Why: the aircraft is close to its cruise Mach and most of the climb is done. CRUISE rating spares the engines, which will run for hours at Mach 2, while leaving enough thrust to finish the acceleration.</span></li>
-    <li>Below M1.0, MAX CLIMB stays Colimata's. On the cruise chart, your track should join the manual curve.</li>
-  </ol>
-  <h3>5. MAX CRUISE (cruise-climb)</h3>
-  <ol class="steps">
-    <li><strong>MAX CRUISE engages automatically</strong> at the end of MAX CLIMB.</li>
-    <li>The plugin holds at most <strong>Mach 2.04</strong> in the best conditions; otherwise, depending on temperature, weight and altitude, the speed adapts to fly at the <strong>best distance per tonne</strong> (speed × lift-to-drag / fuel burn). On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above ~M2.05 the gain becomes small.<br><span class="muted">Why: beyond Mach 2.04, kinetic heating exceeds the 127 °C TMO at the nose; the aluminium structure must not get any hotter. In warm air the limit is reached earlier, so the Mach is lower.</span></li>
-    <li>Mach 2.04 is a safety margin: you may adapt your speed if the TMO is not reached. To do so, switch MAX CRUISE off and manage the speed on the autopilot panel; MAX CLIMB will carry on climbing.</li>
-    <li>The aircraft follows the <strong>TU2B cruise-climb level</strong>: it climbs slowly as it gets lighter (typically FL500 to FL580).<br><span class="muted">Why: the optimum altitude depends on weight. Burning fuel makes the aircraft lighter and its best level rises. The real Concorde did not cruise in steps.</span></li>
-    <li><strong>CG</strong>: check that it has moved aft (FLIGHT mode).<br><span class="muted">Why: in supersonic flight the wing centre of pressure moves aft. Fuel transferred aft balances the aircraft without deflecting the elevons, which would add drag and burn more fuel.</span></li>
-    <li>Watch: <strong>cruise chart</strong> (FL deviation, fuel burn compared with the manual, NM per tonne: your cruise FMS); <strong>TMO light</strong> (orange master caution, above 127 °C); <strong>fuel</strong> (regular check: remaining, trip remaining, 12.4 t reserve).</li>
-  </ol>
-  <h3>6. Taking over</h3>
-  <ol class="steps">
-    <li>Move a throttle or the stick, or press another mode (V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND): the plugin lets go and switches AT1/AT2 back on. Press MAX CLIMB again to give it back control.</li>
-    <li><strong>Hardware throttle</strong>: do not touch it during MAX CLIMB / MAX CRUISE (moving it = taking over). Before taking over, set it roughly to the on-screen lever position to avoid a thrust jump.</li>
-  </ol>
-  <h3>7. Descent and deceleration</h3>
-  <ol class="steps">
-    <li>Start early, about <strong>200 to 250 NM</strong> before destination: reduce thrust and let the Mach decrease as you descend.<br><span class="muted">Why: at Mach 2 the aircraft covers more than 20 NM per minute; it takes a long distance to lose the speed and 50,000 ft.</span></li>
-    <li><strong>CG mode on DESCENT</strong> at the start of the deceleration, and <strong>CLIMB / CRUISE selector from CRUISE to CLIMB</strong>.<br><span class="muted">Why: as the aircraft slows down the centre of pressure moves forward again; the fuel must come forward at the same time, otherwise the aircraft becomes nose-up and hard to trim.</span></li>
-    <li>Go back <strong>subsonic</strong> before the coast or populated areas.<br><span class="muted">Why: the sonic boom, forbidden over land, carries far ahead and to the sides of the aircraft.</span></li>
-    <li>Descent with the usual modes (V/S, IAS, ALT HOLD) and AT1/AT2.</li>
-    <li>Prepare the <strong>landing card</strong>: runway, dry / wet, VREF and VTT (Air France standard), runway margin, verdict.</li>
-  </ol>
-  <h3>8. Approach and landing</h3>
-  <ol class="steps">
-    <li><strong>CG mode on LANDING</strong> on approach, before final, and <strong>engine rating from FLIGHT to TAKE-OFF</strong>.<br><span class="muted">Why: the centre of gravity is set for the low speed and high angle of attack of the approach.</span></li>
-    <li>Approach speed = <strong>landing card VTT</strong> (threshold weather, updated every 10 s).<br><span class="muted">Why: VTT = VREF + 7 kt (+ 1/3 of a strong wind). This margin protects against gusts; the delta wing loses lift quickly if the speed drops.</span></li>
-    <li>Nose 12.5° / visor down, attitude ~10° on approach and ~12° at touchdown.<br><span class="muted">Why: the delta flies at a high angle of attack at low speed; without the nose down, the pilot could not see the runway.</span></li>
-    <li>60 ft: <strong>THR IDLE</strong>; at touchdown: <strong>REVERSE</strong>.</li>
-  </ol>
-  <div class="box ok"><strong>Good habits</strong><ul>
-    <li>You alone are responsible for navigation, fuel and CG: check them at every major stage.</li>
-    <li><strong>CG</strong>: GROUND → TAKE OFF → FLIGHT (gear up, stable climb) → DESCENT → LANDING.</li>
-    <li><strong>Engine rating</strong> (TAKE-OFF / FLIGHT): TAKE-OFF → FLIGHT after take-off → TAKE-OFF on approach.</li>
-    <li><strong>CLIMB / CRUISE</strong>: CLIMB after take-off → CRUISE around M1.80 – M1.90 → CLIMB in descent.</li>
-    <li>Transonic <strong>level</strong> (FL290); MAX CLIMB only once stabilised above M1.3.</li>
-    <li>Reheat off around M1.70.</li>
-    <li>Always watch the nose temperature (TMO 127 °C) and the barber poles.</li>
-  </ul></div>
+  <p>Fly like the crews of the time: CIVA INS navigation entered by hand, fuel managed by yourself, no MCDU. Activation, what stays active and step-by-step flight guide: dedicated page.</p>
+  <p><a href="PURISTE_EN.html"><strong>&rarr; Purist mode page: flight guide, cruise chart, take-off card, landing card</strong></a></p>
 </section>
 <!-- FIN: MODE_PURISTE -->
 
 <!-- SECTION: FENETRES_PLUGIN -->
+<!-- 03/12/2026: content moved to PURISTE_EN.html (chart and cards); only a pointer here -->
 <section id="fenetres-plugin">
-  <h2>Cruise chart and landing card (V1.3)</h2>
-  <p>Two plugin windows, in both modes (MCDU and purist), opened from the <em>Plugins &gt; Concorde_NGR</em> menu.</p>
-  <ul>
-    <li><strong>Show / hide cruise chart:</strong> the Air France supersonic cruise chart (TU2B 11.35.20, level by weight and temperature). Your flight path is drawn on it; at the bottom: manual level and Mach, deviation in FL, fuel burn compared with the manual, NM per tonne. Also in the MCDU: <em>STATUS &gt; CHART</em>.</li>
-    <li><strong>Show / hide landing card:</strong> airport (typed, MCDU arrival or X-Plane FMS destination), runway, DRY / WET, METAR (QNH, wind, temperature), <strong>VLA / VREF and VTT to the Air France standard</strong>, landing weight, required distances and runway margin, verdict <strong>RUNWAY OK / LIMIT (emergency) / RUNWAY TOO SHORT</strong>.</li>
-  </ul>
+  <h2>Chart and cards</h2>
+  <p>Cruise chart, take-off card and landing card (Plugins &gt; Concorde_NGR): they work with or without the MCDU. Everything is explained on the Purist mode page.</p>
+  <p><a href="PURISTE_EN.html#fenetres-plugin"><strong>&rarr; Chart and cards (Purist mode page)</strong></a></p>
 </section>
 <!-- FIN: FENETRES_PLUGIN -->
 
@@ -765,11 +693,13 @@
     <tr><td>V1.2</td><td>27 Nov 2026</td><td><strong>Purist mode (no MCDU)</strong> in the Plugins &gt; Concorde_NGR menu, with a TMO light; Colimata autopilot MAX CLIMB working again; plugin menu in English or French, following the X-Plane language.</td></tr>
     <tr><td>V1.3</td><td>1 Dec 2026</td><td><strong>Managed RNAV approach</strong> (AUTO choice, RNP scale, final on the VPA path); <strong>cruise chart</strong> and <strong>landing card</strong> (Air France standard) in the plugin menu; airspeed and Mach indicator <strong>barber poles</strong> = most restrictive limit (VMO, TMO with the real air, M2.40); aircraft max Mach 2.305; fuel burn matched to the Air France manual (cruise, reheat, transonic acceleration, climb); cruise-climb following the manual level; purist mode: MAX CLIMB / MAX CRUISE flown by the plugin with visible thrust (Mach 2.04 at the TU2B level); FUEL PRED with the Air France rule (12.4 t reserve); Air France VAPP and PERF APPR page with the landing card figures; full fuel load in a single press; false Colimata alarms above M2.04 / M2.08 removed.</td></tr>
     <tr><td>V1.31</td><td>2 Dec 2026</td><td><strong>New installer <code>Concorde_NGR_Installer.exe</code></strong> (install, update of the changed files only from GitHub, uninstall); <strong>autopilot</strong>: A330-like roll and more precise pitch (ACF settings), 30° bank everywhere; chart: WIND line (advised level from the wind); managed supersonic climb limited to 4,000 ft/min, cruise climb to 1,500 ft/min; the COST INDEX no longer chooses the level; <strong>COST INDEX 100 = M2.00, 200 = M2.10</strong>.</td></tr>
+    <tr><td>V1.32</td><td>3 Dec 2026</td><td><strong>X-Plane voice by default</strong> (XPLMSpeakString); realistic Piper voices optional in the installer; installed and new version in MCDU OPTIONS 2/2; installer copied into the plugin.</td></tr>
+    <tr><td>V1.4</td><td>3 Dec 2026</td><td><strong>TAKE-OFF card</strong> (Air France style, CONCORDE NGR header: V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim, every box can be written by hand); <strong>handwriting</strong> on the take-off and landing cards; manual: <a href="PURISTE_EN.html">Purist mode</a> page (guide, chart, cards) and <a href="CARTON_DECOLLAGE_EN.html">Take-off card</a> page (Air France tables and explanations), NGR background; the manual is now in <code>plugins\Concorde_NGR\notice</code>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.31 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.4 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
 </body>
 </html>

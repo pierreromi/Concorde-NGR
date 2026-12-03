@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concorde NGR - Carton décollage</title>
+<!--
+  PAGE COMPLEMENTAIRE DE LA NOTICE (mode puriste) : carton decollage.
+  Generee le 03/12/2026 (Opus 5.5) par gen_carton_deco.py ; tables = ngb_carton_deco.cpp. Lien depuis NOTICE_FR/EN.html (menu, avant Mode puriste).
+  Aucun scan Air France (filigrane + droits reserves) : chiffres recopies avec leur reference, tableaux redessines.
+-->
+<style>
+  :root{ --bg:#0c1117; --panel:#131b24; --line:#243041; --txt:#e6edf5; --dim:#8c9bb0; --g:#3ddc84; --b:#4fc3f7; --o:#ffb020; --r:#ff6b6b; --w:#ffffff; --acc:#4fc3f7; --enc:#123c8c; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:var(--bg); color:var(--txt); font:16px/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }
+  body{ padding:0 16px 60px; }
+  header{ max-width:1000px; margin:0 auto; padding:28px 0 12px; border-bottom:1px solid var(--line); }
+  h1{ margin:0 0 6px; font-size:28px; } h1 span{ color:var(--acc); }
+  .lang{ display:inline-flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .lang a{ color:var(--dim); text-decoration:none; border:1px solid var(--line); padding:4px 10px; border-radius:6px; font-size:14px; }
+  .lang a.on{ color:var(--bg); background:var(--acc); border-color:var(--acc); }
+  nav.toc{ max-width:1000px; margin:14px auto 0; display:flex; flex-wrap:wrap; gap:8px; }
+  nav.toc a{ color:var(--dim); text-decoration:none; font-size:14px; border:1px solid var(--line); padding:4px 10px; border-radius:20px; }
+  nav.toc a:hover{ color:var(--txt); border-color:var(--acc); }
+  main{ max-width:1000px; margin:0 auto; }
+  section{ padding:26px 0 8px; border-bottom:1px solid var(--line); }
+  h2{ font-size:22px; margin:0 0 12px; color:var(--acc); } h3{ font-size:17px; margin:18px 0 6px; }
+  .muted{ color:var(--dim); font-size:14px; }
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .warn{ border-color:#5a4316; background:#1d1709; } .ok{ border-color:#1d4a33; background:#0f1d16; }
+  code,kbd{ font:13px/1.4 Consolas,"Courier New",monospace; background:#0a0e13; border:1px solid var(--line); border-radius:4px; padding:1px 5px; color:var(--w); }
+  table{ width:100%; border-collapse:collapse; font-size:15px; }
+  th,td{ text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ color:var(--dim); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.4px; }
+  .num td,.num th{ text-align:center; font-variant-numeric:tabular-nums; }
+  .num td:first-child,.num th:first-child{ text-align:left; }
+  .scroll{ overflow-x:auto; }
+  table.serre td,table.serre th{ padding:4px 5px; font-size:13px; white-space:nowrap; }
+  .steps{ counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .steps li{ counter-increment:s; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px 12px 56px; position:relative; }
+  .steps li::before{ content:counter(s); position:absolute; left:14px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--acc); color:var(--bg); font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .annot{ position:relative; max-width:806px; margin:14px auto; }
+  .annot img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+  .pin{ position:absolute; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; background:#e0262680; border:2px solid #ff3b3b; color:#fff; font:700 13px/22px Arial; text-align:center; text-shadow:0 0 3px #000; }
+  .pnum{ display:inline-block; min-width:24px; height:24px; border-radius:50%; background:#ff3b3b; color:#fff; font:700 12px/24px Arial; text-align:center; }
+  .papier{ background:#f4f2ec; color:#111; border-radius:6px; padding:10px; }
+  .papier table td,.papier table th{ border:1px solid #333; color:#111; text-align:center; font-weight:700; font-size:17px; }
+  .papier .main{ color:var(--enc); font-family:"Segoe Print","Ink Free","Comic Sans MS",cursive; font-weight:400; }
+  .entoure{ border:2px solid var(--enc); border-radius:50%; padding:0 6px; }
+  .tag{ display:inline-block; font-size:12px; padding:1px 7px; border-radius:10px; border:1px solid var(--line); margin-right:4px; white-space:nowrap; }
+  .t-auto{ color:var(--g); border-color:#1d4a33; } .t-main{ color:var(--o); border-color:#5a4316; } .t-mix{ color:var(--b); border-color:#1f4a63; }
+  a{ color:var(--acc); } a:visited{ color:#9ad8f5; }
+  .flou{ color:var(--o); }
+  @media (max-width:560px){ body{ padding:0 10px 50px; } h1{ font-size:23px; } }
+  /* 03/12 : arriere-plan = image d'accueil NGR assombrie, fixe */
+  body{ background:linear-gradient(180deg, rgba(8,12,18,.72) 0%, rgba(8,12,18,.88) 380px, rgba(8,12,18,.93) 100%), url("images/fond_ngr.jpg") center top / cover no-repeat fixed; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Concorde <span>NGR</span> - Carton décollage</h1>
+  <div class="muted">Page complémentaire de la notice · mode puriste (marche aussi avec le MCDU) · V1.4 · 03/12/2026</div>
+  <div class="lang"><a href="PURISTE_FR.html">&larr; Retour au mode puriste</a>
+  <a class="on" href="CARTON_DECOLLAGE_FR.html">Français</a><a href="CARTON_DECOLLAGE_EN.html">English</a></div>
+</header>
+<div class="box warn" style="max-width:1000px;margin:12px auto">
+  <strong>⚠️ Pour la simulation uniquement.</strong>
+  Les chiffres de cette page viennent de documents Air France Concorde (Manuel d'exploitation, TU réduite, Manuel TU), recopiés à la main depuis des scans. Les chiffres peu lisibles sont marqués <span class='flou'>en orange</span> ; certains peuvent être faux de ±1. Les documents d'origine restent la propriété d'Air France : cette page n'en reproduit aucune image, seulement les valeurs utiles et leur référence.
+</div>
+<nav class="toc">
+  <a href="#role">À quoi sert le carton</a>
+  <a href="#utiliser">Ouvrir et utiliser</a>
+  <a href="#cases">Case par case</a>
+  <a href="#guide">Guide de calcul AF (18 étapes)</a>
+  <a href="#tables">Les tables</a>
+  <a href="#exemple">Exemple réel CDG</a>
+  <a href="#rechauffe">Une réchauffe en panne</a>
+  <a href="#limites">Ce que le plugin ne calcule pas</a>
+  <a href="#lexique">Lexique</a>
+  <a href="#sources">Sources</a>
+</nav>
+<main>
+<section id="role">
+<h2>À quoi sert le carton décollage</h2>
+<p>Chez Air France, un carton imprimé « DÉCOLLAGE » (référence I700DT3417) était rempli <strong>à chaque décollage</strong>. La notice du Manuel TU (II-06.90.01) répartit le travail ainsi :</p>
+<ul>
+  <li>le <strong>pilote</strong> remplit au briefing les cases de préparation ;</li>
+  <li>le <strong>mécanicien navigant</strong> complète le document après réception de l'état de charge définitif ;</li>
+  <li>le <strong>commandant</strong> vérifie les paramètres inscrits et les compare à ses propres résultats.</li>
+</ul>
+<p>Les paramètres doivent correspondre aux éléments <strong>réels</strong> du décollage : on tient compte des variations de dernière minute. Le carton est le document de base du décollage et il était conservé au dossier de voyage.</p>
+<div class="box ok">Dans le Concorde NGR, le carton reprend la mise en page Air France avec l'en-tête « CONCORDE NGR ». Le plugin calcule tout ce qu'il peut à partir de X-Plane (aéroport, piste, météo, masses, vitesses, poussée) et vous écrivez le reste à la main, comme un vrai équipage.</div>
+</section>
+<section id="utiliser">
+<h2>Ouvrir et utiliser la fenêtre</h2>
+<ol class="steps">
+  <li><strong>Ouvrir :</strong> <code>Plugins &gt; Concorde_NGR &gt; Afficher / masquer le carton decollage</code>. La fenêtre se déplace, s'agrandit, passe en VR, et sa position est mémorisée.</li>
+  <li><strong>Aéroport :</strong> celui que vous écrivez ; sinon l'aéroport le plus proche si l'avion est au sol (moins de 8 NM) ; sinon le premier aéroport du plan de vol X-Plane.</li>
+  <li><strong>Piste :</strong> celle que vous écrivez ou choisissez avec les flèches <kbd>&lt;</kbd> <kbd>&gt;</kbd> ; sinon celle où l'avion est aligné ; sinon la plus face au vent (puis la plus longue). Les pistes viennent des fichiers CIFP de X-Plane.</li>
+  <li><strong>Météo :</strong> METAR de X-Plane, relu toutes les 30 s ; sans METAR, météo X-Plane au seuil.</li>
+  <li><strong>Masses figées :</strong> comme sur un carton papier, les masses sont relevées à l'ouverture puis ne bougent plus. Après le plein ou un changement de charge, cliquez <strong>RECALCULER</strong>.</li>
+  <li><strong>Écrire :</strong> clic sur une case (fond bleu clair), tapez, <kbd>Entrée</kbd> valide, <kbd>Échap</kbd> annule, <kbd>Retour</kbd> efface. Votre valeur remplace le calcul. <strong>Clic droit</strong> sur la case = retour au calcul. Une case validée vide = retour au calcul.</li>
+  <li><strong>Valeurs écrites qui changent le calcul :</strong> AÉROPORT, PISTE, QNH, TEMP, T/O W et T/O CG. Les autres cases sont des notes (elles s'affichent mais ne changent rien).</li>
+  <li><strong>ÉTAT :</strong> un clic bascule SEC / MOUILLÉE (note pour l'équipage, ne change pas les vitesses). <strong>AUTO</strong> : efface tout ce que vous avez écrit et relève à nouveau les masses.</li>
+  <li><strong>Couleurs :</strong> bleu = valeur (écrite à la main avec la police Windows Segoe Print ou Ink Free) ; orange = hors table ou masse limitée ; rouge = T/O W au-dessus de 185,07 t ou vent arrière de plus de 10 kt ; gris « -- » = pas de donnée.</li>
+</ol>
+</section>
+<section id="cases">
+<h2>Le carton case par case</h2>
+<p class="muted">Capture réelle du carton NGR (KJFK 22L, 166,6 t). Les numéros renvoient au tableau.
+  <span class="tag t-auto">calculé</span><span class="tag t-mix">calculé, à vérifier</span><span class="tag t-main">à écrire</span></p>
+<div class="annot"><img src="images/capture_carton_deco.png" alt="Carton décollage NGR">
+  <span class="pin" style="left:73.9%;top:5.3%">1</span>
+  <span class="pin" style="left:32.9%;top:14.6%">2</span>
+  <span class="pin" style="left:32.9%;top:23.2%">3</span>
+  <span class="pin" style="left:32.9%;top:31.5%">4</span>
+  <span class="pin" style="left:34.7%;top:49.7%">5</span>
+  <span class="pin" style="left:64.5%;top:39.7%">6</span>
+  <span class="pin" style="left:64.5%;top:49.7%">7</span>
+  <span class="pin" style="left:96.8%;top:16.6%">8</span>
+  <span class="pin" style="left:96.8%;top:43.4%">9</span>
+  <span class="pin" style="left:96.8%;top:59.9%">10</span>
+  <span class="pin" style="left:36.0%;top:74.5%">11</span>
+  <span class="pin" style="left:64.5%;top:79.5%">12</span>
+  <span class="pin" style="left:96.8%;top:74.5%">13</span>
+  <span class="pin" style="left:3.7%;top:86.1%">14</span>
+  <span class="pin" style="left:72.0%;top:83.8%">15</span>
+</div>
+<div class="scroll"><table><tr><th>N°</th><th>Case</th><th>Signification (Air France)</th><th>Dans NGR</th></tr>
+<tr><td><span class="pnum">1</span></td><td><strong>P7 / FF (123 | 4)</strong></td><td><strong>P7</strong> : pression de sortie tuyère (psi), <strong>FF</strong> : débit carburant par réacteur (t/h). Valeurs de référence pour le monitoring des réacteurs au décollage. Elles s'écrivent ×10 : <code>412</code> = 41,2 psi, <code>211</code> = 21,1 t/h. Colonne « 4 » : le moteur 4 a ses propres valeurs (P7 −0,6, FF −0,4).</td><td><span class="tag t-auto">calculé</span>grille TU 04.01.14.05/07/09 selon altitude pression et température (±0,3).</td></tr>
+<tr><td><span class="pnum">2</span></td><td><strong>AÉROPORT, VOL-DATE, AVION, PISTE, ÉTAT</strong></td><td>Aéroport de départ (OACI), date du jour, immatriculation, piste utilisée, état de la piste (sèche, mouillée ; Air France prévoyait aussi inondée, verglacée, neige ou slush).</td><td><span class="tag t-auto">calculé</span>AVION = immatriculation de l'avion X-Plane : écrivez la vôtre (ex. F-BTSD).</td></tr>
+<tr><td><span class="pnum">3</span></td><td><strong>Z SEUIL, QNH, ALTI. PRESS., VENT, COMP</strong></td><td>Altitude du seuil (ft), QNH (hPa), altitude pression (ft), vent (direction / force), composante de vent selon l'axe de piste (+ face, − arrière).</td><td><span class="tag t-auto">calculé</span>altitude pression = Z seuil + (1013,25 − QNH) × 27,3 ft.</td></tr>
+<tr><td><span class="pnum">4</span></td><td><strong>TEMP, TRANS, Z SÉCU, ATIS</strong></td><td>Température extérieure (°C), altitude de transition, altitude de sécurité, lettre de l'ATIS.</td><td><span class="tag t-auto">calculé</span>TEMP. <span class="tag t-main">à écrire</span>TRANS et Z SÉCU sur vos cartes (SID / aéroport), ATIS à l'écoute.</td></tr>
+<tr><td><span class="pnum">5</span></td><td><strong>LIM P9 + FUEL BLOC</strong></td><td>« Conditions limites » de la notice Air France : masse maximale autorisée au décollage ; la même diminuée de 7 % (une réchauffe en panne) ; V1 ou plage de V1 de la masse limitative (limitation partie 9 du Manuel de ligne). NOTES Air France : N2 max, N2 min, Vref d'atterrissage immédiat et réglage du trim. FUEL BLOC = carburant au bloc (t).</td><td><span class="tag t-mix">à vérifier</span>MTOW structure 185,07 t et ×0,93, minima V1 132 / VR 139 / A3 18, TRIM. La masse maxi de <em>la piste</em> (tableaux de limitations) n'est pas connue : à vous.</td></tr>
+<tr><td><span class="pnum">6</span></td><td><strong>MASSE ÉQUIVALENTE</strong></td><td>Masse à utiliser dans les tables quand une réchauffe est inopérante : T/O W ÷ 0,93 (TU 04.02.18.01).</td><td><span class="tag t-auto">calculé</span>orange au-dessus de 185,07 t.</td></tr>
+<tr><td><span class="pnum">7</span></td><td><strong>ZFW, ZFCG, BLOC W, BLOC CG, T/O W, T/O CG</strong></td><td>Masse sans carburant et son centrage ; masse au bloc et centrage avant mise en route ; masse au lâcher des freins et centrage au lâcher des freins.</td><td><span class="tag t-auto">calculé</span>ZFW = masse − carburant ; BLOC W = masse actuelle ; T/O W = BLOC W − 1 t de roulage ; CG = centrage Colimata. <span class="tag t-main">à écrire</span>ZFCG.</td></tr>
+<tr><td><span class="pnum">8</span></td><td><strong>V1, VR, V2</strong></td><td>V1 vitesse de décision, VR vitesse de rotation, V2 vitesse de sécurité au décollage (kt).</td><td><span class="tag t-mix">à vérifier</span>voir <a href='#methode'>la méthode</a>.</td></tr>
+<tr><td><span class="pnum">9</span></td><td><strong>A3, VZ3, VZRC3 TR / TS</strong></td><td><strong>A3</strong> : assiette 3 réacteurs au passage des 35 ft (°). <strong>VZ3</strong> : vario 3 réacteurs au passage des 35 ft (ft/min). <strong>VZRC3</strong> : vitesse minimale pour obtenir une pente positive avec un réacteur en panne, <strong>TR</strong> train rentré, <strong>TS</strong> train sorti (kt).</td><td><span class="tag t-auto">calculé</span>A3. <span class="tag t-main">à écrire</span>VZ3 et VZRC3 (abaques TU 04.01.14.15 et .16, non relevés).</td></tr>
+<tr><td><span class="pnum">10</span></td><td><strong>ΔT, REP MAN, N2 (anti-bruit)</strong></td><td>Procédure anti-bruit : <strong>ΔT</strong> temps entre le top décollage et le début de la réduction (s) ; <strong>REP MAN</strong> position angulaire des manettes au point de réduction (°) ; <strong>N2</strong> régime de réduction (%). À CDG et JFK, Air France utilisait des tableaux publiés par QFU (TU2B 11.25).</td><td><span class="tag t-main">à écrire</span>pas de tables : laissé à l'équipage.</td></tr>
+<tr><td><span class="pnum">11</span></td><td><strong>RHT, RLD</strong></td><td><strong>RHT</strong> : nombre de réchauffes pour le décollage (4). <strong>RLD</strong> : Vref pour un atterrissage immédiat après décollage, à la masse de décollage (« atterrissage en surcharge »).</td><td><span class="tag t-auto">calculé</span>RLD = table Vref TU2B 11.50.01 (la même que le carton atterrissage).</td></tr>
+<tr><td><span class="pnum">12</span></td><td><strong>N2 / EGT</strong></td><td>Ligne de poussée : <code>N2 panne / N2 mini &lt; N2 &lt; N2 max</code> et EGT maxi (°C). N2 panne = N2 mini − 5.</td><td><span class="tag t-auto">calculé</span>N2 mini par tranches de température (TU 04.01.14.13) ; N2 max et EGT lissés (±0,2 % / ±3 °C).</td></tr>
+<tr><td><span class="pnum">13</span></td><td><strong>ZAC CHEMINEMENT</strong></td><td>Cheminement en cas de panne et hauteur de sécurité au décollage (partie 9 du Manuel de ligne). Sur le carton réel CDG-JFK : « 1000 ».</td><td><span class="tag t-main">à écrire</span>selon vos cartes de départ.</td></tr>
+<tr><td><span class="pnum">14</span></td><td><strong>CG % / TRIM À PIQUER</strong></td><td>Réglage du trim en fonction du centrage au décollage. On entoure la colonne du centrage du jour.</td><td><span class="tag t-auto">calculé</span>colonne la plus proche entourée en bleu ; trim interpolé écrit dans LIM P9.</td></tr>
+<tr><td><span class="pnum">15</span></td><td><strong>RECALCULER / AUTO</strong></td><td>Boutons du plugin (pas sur le carton papier).</td><td>RECALCULER relève les masses ; AUTO efface aussi vos saisies.</td></tr>
+</table></div>
+<h3 id="methode">Méthode des vitesses dans NGR</h3>
+<ol>
+  <li>La table TU 04.01.12.09 donne la <strong>V2 maximale</strong> et les VR et A3 associés, selon la masse, l'altitude pression et la température (<a href='#tables'>table 2</a>). Ce n'est pas la V2 du jour : sur le carton réel CDG, la table donne V2 max 232 et l'équipage a écrit V2 221.</li>
+  <li>Vitesses du jour : modèle du MCDU NGR, calé sur un vol réel (VR = 14,69 × √masse, V2 = 16,50 × √masse, masse en t). Si la V2 du jour dépasse la V2 maxi, on prend la V2 maxi et la VR de la table (étape 10 du guide Air France).</li>
+  <li>V1 = VR − 42 × masse ÷ 176,1, au moins 132 kt et au plus VR. Air France prenait le <em>milieu de la plage de V1</em> des tableaux de limitations de la piste, que nous n'avons pas.</li>
+  <li>Minima respectés : V1 ≥ 132 kt, VR ≥ 139 kt, A3 ≤ 18° (TU 04.01.12.10).</li>
+</ol>
+</section>
+<section id="guide">
+<h2>Le guide de calcul Air France (18 étapes)</h2>
+<p class="muted">TU réduite 04.01.13.01 « Carton manuel / guide de calcul » (13 juin 2002). Résumé fidèle ; la colonne de droite dit ce que fait le plugin.</p>
+<div class="scroll"><table><tr><th>Étape</th><th>Procédure</th><th>Résultat</th><th>NGR</th></tr>
+<tr><td><strong>1</strong></td><td>Masse maxi perfos et paramètres associés (tableau de limitations ou « Peter Pan » ; tableaux QNH bas si besoin).</td><td>Masse maxi, V1 min / max, VR, V2, A3</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>2</strong></td><td>Correction de la masse maxi perfos : CG &lt; 53,5 % et CG = 54 % (TU 04.01.12.11) ; antigivrage ON si OAT &gt; 3 °C (TU 04.01.12.03).</td><td>± </td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>3</strong></td><td>Masse planimétrique et masse maxi structure.</td><td>Masses</td><td><span class="tag t-mix">à vérifier</span>185,07 t</td></tr>
+<tr><td><strong>4</strong></td><td>Masse maxi perfos corrigée pour un décollage 4 réchauffes : (1) ± (2).</td><td></td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>5</strong></td><td>MASSE DÉCOLLAGE 4 RHT : la plus faible de T/O W, (3) ou (4).</td><td></td><td><span class="tag t-mix">à vérifier</span>T/O W</td></tr>
+<tr><td><strong>6</strong></td><td>Écart de masse : (4) − (5).</td><td>Δ masse</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>7</strong></td><td>Correction de V1 min, VR et A3 en fonction de l'écart de masse (6), décollage 4 réchauffes (TU 04.01.12.10).</td><td>ΔV1min, ΔVR, ΔA3</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>8</strong></td><td>JFK piste 31L entière ou depuis les taxiways K, KK, KA, avec une masse (5) inférieure à (4) − 1 t : vitesses anti-bruit, puis étape 11. Sinon, étape 9.</td><td>VR, V2, A3 anti-bruit</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>9</strong></td><td>V2 max, VR et A3 associés selon la masse de décollage (5), l'OAT et Zp (TU 04.01.12.09).</td><td>VR, V2, A3 max</td><td><span class="tag t-auto">calculé</span></td></tr>
+<tr><td><strong>10</strong></td><td>Si V2 (1) ≤ V2 max : VR = VR (1) − ΔVR (7), A3 = A3 (1) + ΔA3 (7), V2 = V2 (1). Si V2 (1) &gt; V2 max : retenir VR, V2 et A3 de l'étape 9.</td><td>VR, V2, A3</td><td><span class="tag t-mix">à vérifier</span></td></tr>
+<tr><td><strong>11</strong></td><td>V1 mini = V1 min (1) − ΔV1min (7) ; V1 max = V1 max (1) ; prendre V1 au milieu de la plage (V1 mini absolu 132 kt).</td><td>V1</td><td><span class="tag t-mix">à vérifier</span></td></tr>
+<tr><td><strong>12</strong></td><td>Respecter VR mini et A3 maxi.</td><td>139 kt, 18°</td><td><span class="tag t-auto">calculé</span></td></tr>
+<tr><td><strong>13</strong></td><td>DÉCOLLAGE 4 RHT : paramètres associés à la masse (5). V1 de l'étape 11 ; VR, V2, A3 des étapes 8, 10 ou 12.</td><td>V1, VR, V2, A3</td><td><span class="tag t-mix">à vérifier</span></td></tr>
+<tr><td><strong>14</strong></td><td>VZRC3 train rentré et sorti (TU 04.01.14.15) ; VZ3 selon l'assiette θ (TU 04.01.14.16).</td><td>VZRC3 TR / TS, θ, VZ3</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>15</strong></td><td>Pression tuyère P7 et débit carburant FF par réacteur (TU 04.01.14.xx) ; corrigés pour le réacteur 4 : P7 − 0,6, FF − 0,4.</td><td>P7, FF</td><td><span class="tag t-auto">calculé</span></td></tr>
+<tr><td><strong>16</strong></td><td>Poussée (N2 panne = N2 mini − 5) et limitation EGT.</td><td>N2, EGT</td><td><span class="tag t-auto">calculé</span></td></tr>
+<tr><td><strong>17</strong></td><td>Paramètres anti-bruit ; à CDG et JFK, tableaux publiés pour le QFU de décollage.</td><td>ΔT1, N2, manette, ΔT2</td><td><span class="tag t-main">à écrire</span></td></tr>
+<tr><td><strong>18</strong></td><td>Vitesses de référence pour un atterrissage en surcharge (TU 04.01.70.xx).</td><td>Vref RLD, +5, +20, +50</td><td><span class="tag t-mix">à vérifier</span>Vref RLD</td></tr>
+</table></div>
+</section>
+<section id="tables">
+<h2>Les tables</h2>
+<p>Ces tables permettent de refaire le calcul à la main ou de vérifier le plugin. Ce sont les valeurs utilisées par le plugin.</p>
+<h3>Table 1 · Quelle colonne de la table 2 ?</h3>
+<p class="muted">Selon l'altitude pression (ligne) : prendre la première colonne dont la température maxi n'est pas dépassée. Le plugin prend la ligne d'altitude <em>supérieure</em> (choix prudent).</p>
+<div class="scroll"><table class="num serre"><tr><th>Zp (ft)</th><th>col. 1</th><th>col. 2</th><th>col. 3</th><th>col. 4</th><th>col. 5</th><th>col. 6</th><th>col. 7</th><th>col. 8</th><th>col. 9</th></tr>
+<tr><td>0</td><td>&lt; 7 °C</td><td>≤ 26 °C</td><td>≤ 36 °C</td><td>≤ 44 °C</td><td>≤ 49 °C</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1000</td><td></td><td>&lt; 8 °C</td><td>≤ 26 °C</td><td>≤ 37 °C</td><td>≤ 43 °C</td><td>≤ 48 °C</td><td></td><td></td><td></td></tr>
+<tr><td>2000</td><td></td><td></td><td>&lt; 9 °C</td><td>≤ 27 °C</td><td>≤ 34 °C</td><td>≤ 42 °C</td><td></td><td></td><td></td></tr>
+<tr><td>3000</td><td></td><td></td><td></td><td>&lt; 9 °C</td><td>≤ 24 °C</td><td>≤ 35 °C</td><td>≤ 43 °C</td><td></td><td></td></tr>
+<tr><td>4000</td><td></td><td></td><td></td><td></td><td>&lt; 8 °C</td><td>≤ 25 °C</td><td>≤ 36 °C</td><td>≤ 41 °C</td><td></td></tr>
+<tr><td>5000</td><td></td><td></td><td></td><td></td><td></td><td>&lt; 7 °C</td><td>≤ 27 °C</td><td>≤ 35 °C</td><td></td></tr>
+<tr><td>6000</td><td></td><td></td><td></td><td></td><td></td><td></td><td>&lt; 12 °C</td><td>≤ 27 °C</td><td>≤ 36 °C</td></tr>
+<tr><td>7000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>&lt; 14 °C</td><td>≤ 27 °C</td></tr>
+<tr><td>8000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>&lt; 16 °C</td></tr>
+</table></div>
+<h3>Table 2 · V2 maxi / A3 / VR (TU 04.01.12.09)</h3>
+<p class="muted">Chaque case : <strong>V2 max</strong> (kt) · A3 (°) · VR (kt). Case vide = masse au-delà de la limite dans ces conditions. Interpoler entre deux masses.</p>
+<div class="scroll"><table class="num serre"><tr><th>Masse (t)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td><strong>185</strong></td><td><strong>237</strong> · 13,5 · 211</td><td><strong>236</strong> · 13,0 · 212</td><td><strong>235</strong> · 12,4 · 213</td><td><strong>235</strong> · 12,0 · 214</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>180</strong></td><td><strong>233</strong> · 13,8 · 209</td><td><strong>233</strong> · 13,4 · 209</td><td><strong>232</strong> · 12,9 · 210</td><td><strong>232</strong> · 12,4 · 211</td><td><strong>232</strong> · 11,9 · 211</td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>175</strong></td><td><strong>231</strong> · 14,1 · 205</td><td><strong>230</strong> · 13,7 · 206</td><td><strong>229</strong> · 13,3 · 207</td><td><strong>229</strong> · 12,9 · 208</td><td><strong>228</strong> · 12,3 · 208</td><td><strong>228</strong> · 11,7 · 209</td><td></td><td></td><td></td></tr>
+<tr><td><strong>170</strong></td><td><strong>228</strong> · 14,4 · 202</td><td><strong>227</strong> · 14,1 · 203</td><td><strong>226</strong> · 13,6 · 203</td><td><strong>226</strong> · 13,2 · 204</td><td><strong>225</strong> · 12,7 · 205</td><td><strong>225</strong> · 12,1 · 206</td><td><strong>225</strong> · 11,7 · 206</td><td></td><td></td></tr>
+<tr><td><strong>165</strong></td><td><strong>226</strong> · 14,7 · 198</td><td><strong>225</strong> · 14,4 · 199</td><td><strong>224</strong> · 14,0 · 200</td><td><strong>223</strong> · 13,5 · 200</td><td><strong>222</strong> · 13,1 · 201</td><td><strong>222</strong> · 12,5 · 202</td><td><strong>221</strong> · 12,0 · 203</td><td></td><td></td></tr>
+<tr><td><strong>160</strong></td><td><strong>223</strong> · 15,1 · 194</td><td><strong>222</strong> · 14,8 · 195</td><td><strong>221</strong> · 14,3 · 196</td><td><strong>220</strong> · 13,9 · 197</td><td><strong>219</strong> · 13,5 · 198</td><td><strong>219</strong> · 12,9 · 198</td><td><strong>218</strong> · 12,4 · 199</td><td><strong>218</strong> · 11,9 · 200</td><td></td></tr>
+<tr><td><strong>155</strong></td><td><strong>221</strong> · 15,3 · 191</td><td><strong>220</strong> · 15,0 · 191</td><td><strong>218</strong> · 14,6 · 192</td><td><strong>217</strong> · 14,2 · 193</td><td><strong>217</strong> · 13,8 · 194</td><td><strong>216</strong> · 13,3 · 195</td><td><strong>215</strong> · 12,8 · 196</td><td><strong>214</strong> · 12,4 · 197</td><td><strong>214</strong> · 11,9 · 197</td></tr>
+<tr><td><strong>150</strong></td><td><strong>219</strong> · 15,6 · 187</td><td><strong>217</strong> · 15,3 · 188</td><td><strong>216</strong> · 14,9 · 188</td><td><strong>215</strong> · 14,5 · 189</td><td><strong>214</strong> · 14,1 · 190</td><td><strong>213</strong> · 13,6 · 191</td><td><strong>212</strong> · 13,2 · 192</td><td><strong>212</strong> · 12,7 · 193</td><td><strong>210</strong> · 12,3 · 194</td></tr>
+<tr><td><strong>145</strong></td><td><strong>216</strong> · 16,0 · 183</td><td><strong>215</strong> · 15,7 · 184</td><td><strong>213</strong> · 15,3 · 185</td><td><strong>212</strong> · 14,9 · 186</td><td><strong>211</strong> · 14,5 · 186</td><td><strong>210</strong> · 14,0 · 187</td><td><strong>209</strong> · 13,6 · 188</td><td><strong>208</strong> · 13,2 · 189</td><td><strong>207</strong> · 12,7 · 190</td></tr>
+<tr><td><strong>140</strong></td><td><strong>214</strong> · 16,4 · 179</td><td><strong>212</strong> · 16,0 · 180</td><td><strong>211</strong> · 15,7 · 181</td><td><strong>209</strong> · 15,3 · 182</td><td><strong>208</strong> · 14,9 · 183</td><td><strong>207</strong> · 14,4 · 184</td><td><strong>206</strong> · 14,0 · 184</td><td><strong>205</strong> · 13,6 · 185</td><td><strong>204</strong> · 13,2 · 186</td></tr>
+<tr><td><strong>135</strong></td><td><strong>211</strong> · 16,7 · 174</td><td><strong>210</strong> · 16,4 · 176</td><td><strong>208</strong> · 16,0 · 177</td><td><strong>207</strong> · 15,7 · 178</td><td><strong>206</strong> · 15,3 · 178</td><td><strong>204</strong> · 14,8 · 180</td><td><strong>203</strong> · 14,4 · 181</td><td><strong>202</strong> · 14,1 · 181</td><td><strong>201</strong> · 13,7 · 182</td></tr>
+<tr><td><strong>130</strong></td><td><strong>209</strong> · 17,0 · 170</td><td><strong>208</strong> · 16,7 · 171</td><td><strong>206</strong> · 16,4 · 172</td><td><strong>204</strong> · 16,0 · 173</td><td><strong>203</strong> · 15,7 · 174</td><td><strong>201</strong> · 15,2 · 175</td><td><strong>200</strong> · 14,8 · 176</td><td><strong>199</strong> · 14,5 · 177</td><td><strong>198</strong> · 14,1 · 178</td></tr>
+<tr><td><strong>125</strong></td><td><strong>207</strong> · 17,3 · 166</td><td><strong>205</strong> · 17,1 · 167</td><td class="flou"><strong>204</strong> · 16,7 · 168</td><td><strong>202</strong> · 16,4 · 169</td><td><strong>200</strong> · 16,0 · 170</td><td><strong>199</strong> · 15,6 · 171</td><td><strong>197</strong> · 15,2 · 172</td><td><strong>196</strong> · 14,9 · 173</td><td><strong>195</strong> · 14,5 · 174</td></tr>
+<tr><td><strong>120</strong></td><td><strong>205</strong> · 17,7 · 161</td><td><strong>203</strong> · 17,4 · 163</td><td><strong>201</strong> · 17,1 · 164</td><td><strong>199</strong> · 16,8 · 165</td><td><strong>198</strong> · 16,4 · 166</td><td><strong>196</strong> · 16,0 · 167</td><td><strong>195</strong> · 15,6 · 168</td><td><strong>194</strong> · 15,3 · 169</td><td><strong>192</strong> · 14,9 · 170</td></tr>
+<tr><td><strong>115</strong></td><td><strong>203</strong> · 18,0 · 157</td><td><strong>201</strong> · 17,8 · 158</td><td><strong>199</strong> · 17,5 · 159</td><td><strong>197</strong> · 17,1 · 160</td><td><strong>195</strong> · 16,8 · 161</td><td><strong>194</strong> · 16,4 · 162</td><td><strong>192</strong> · 16,0 · 163</td><td><strong>191</strong> · 15,7 · 164</td><td><strong>190</strong> · 15,3 · 165</td></tr>
+<tr><td><strong>110</strong></td><td><strong>200</strong> · 18,0 · 152</td><td><strong>199</strong> · 18,0 · 153</td><td><strong>197</strong> · 17,8 · 154</td><td><strong>195</strong> · 17,5 · 155</td><td><strong>193</strong> · 17,2 · 157</td><td><strong>191</strong> · 16,8 · 158</td><td><strong>190</strong> · 16,5 · 159</td><td><strong>188</strong> · 16,1 · 160</td><td><strong>187</strong> · 15,8 · 161</td></tr>
+</table></div>
+<p class="muted"><span class='flou'>En orange</span> : chiffre peu lisible sur le scan. Minima (TU 04.01.12.10) : V1 ≥ 132 kt, VR ≥ 139 kt, A3 ≤ 18°.</p>
+<h3>Table 3 · P7 réacteurs 1-2-3 (psi)</h3>
+<div class="scroll"><table class="num serre"><tr><th>Zp \ OAT</th><th>-10 °C</th><th>0 °C</th><th>10 °C</th><th>20 °C</th><th>30 °C</th><th>34 °C</th></tr>
+<tr><td>-1000 ft</td><td>42,2</td><td>42,4</td><td>42,2</td><td>40,8</td><td>39,9</td><td>39,5</td></tr>
+<tr><td>0 ft</td><td>40,7</td><td>40,9</td><td>41,0</td><td>39,4</td><td>38,5</td><td>38,2</td></tr>
+<tr><td>1000 ft</td><td>39,4</td><td>39,5</td><td>39,6</td><td>38,0</td><td>37,4</td><td>36,9</td></tr>
+<tr><td>2000 ft</td><td>37,9</td><td>38,1</td><td>38,2</td><td>36,7</td><td>35,8</td><td>35,5</td></tr>
+<tr><td>3000 ft</td><td>36,4</td><td>36,6</td><td>36,7</td><td>35,4</td><td>34,6</td><td>34,3</td></tr>
+<tr><td>4000 ft</td><td>35,4</td><td>35,5</td><td>35,3</td><td>34,1</td><td>33,5</td><td>33,1</td></tr>
+</table></div>
+<h3>Table 4 · FF réacteurs 1-2-3 (t/h)</h3>
+<div class="scroll"><table class="num serre"><tr><th>Zp \ OAT</th><th>-10 °C</th><th>0 °C</th><th>10 °C</th><th>20 °C</th><th>30 °C</th><th>34 °C</th></tr>
+<tr><td>-1000 ft</td><td>20,6</td><td>21,2</td><td>21,7</td><td>21,3</td><td>20,9</td><td>20,6</td></tr>
+<tr><td>0 ft</td><td>19,9</td><td>20,5</td><td>21,0</td><td>20,5</td><td>20,1</td><td>20,0</td></tr>
+<tr><td>1000 ft</td><td>19,3</td><td>19,8</td><td>20,2</td><td>19,8</td><td>19,5</td><td>19,3</td></tr>
+<tr><td>2000 ft</td><td>18,6</td><td>19,1</td><td>19,5</td><td>19,1</td><td>18,8</td><td>18,6</td></tr>
+<tr><td>3000 ft</td><td>17,9</td><td>18,4</td><td>18,8</td><td>18,4</td><td>18,2</td><td>17,9</td></tr>
+<tr><td>4000 ft</td><td>17,3</td><td>17,9</td><td>18,1</td><td>17,7</td><td>17,5</td><td>17,3</td></tr>
+</table></div>
+<p class="muted">Grille réduite relevée sur les courbes TU 04.01.14.05/07/09 (±0,3). Réacteur 4 : P7 − 0,6 et FF − 0,4. Sur le carton, on écrit ×10 sans virgule.</p>
+<h3>Table 5 · N2 mini au décollage (TU 04.01.14.13)</h3>
+<div class="scroll"><table class="num serre"><tr><th>OAT</th><th>&gt; +5</th><th>+5 … −4</th><th>−5 … −14</th><th>−15 … −24</th><th>−25 … −34</th><th>−35 … −44</th></tr>
+<tr><td>N2 mini (%)</td><td>103,0</td><td>101,0</td><td>99,0</td><td>97,5</td><td>95,5</td><td>93,5</td></tr>
+<tr><td>N2 panne (%)</td><td>98,0</td><td>96,0</td><td>94,0</td><td>92,5</td><td>90,5</td><td>88,5</td></tr></table></div>
+<p class="muted">N2 maxi et EGT maxi au décollage : exemple TU 04.01.14.13 à 25 °C : N2 max 105, EGT 789 °C ; aide-mémoire 01.00.50.02 : TAKE OFF N2 105,7, EGT 785 à 806 °C selon la TAT. Le plugin lisse : N2 max ≈ 104,5 + 0,02 × (OAT − 5) au-dessus de 5 °C (plafond 105,7) ; EGT ≈ 789 + 0,2 × (25 − OAT) en dessous de 25 °C, 789 + 0,5 × (OAT − 25) au-dessus (plafond 806).</p>
+<h3>Table 6 · Trim selon le centrage</h3>
+<div class="papier"><table>
+<tr><td>52,5</td><td>52,7</td><td>53</td><td>53,2</td><td>53,5</td><td><span class="entoure">54</span></td><td style="border:none;font-size:13px;font-weight:400">CG %</td></tr>
+<tr><td>0,5</td><td>1</td><td>1,5</td><td>2</td><td>2,5</td><td><span class="entoure">2,5</span></td><td style="border:none;font-size:13px;font-weight:400">TRIM À PIQUER</td></tr></table>
+<p style="margin:8px 0 0;font-size:13px">Barème imprimé sur le carton, redessiné (exemple : CG 54 entouré, carton CDG-JFK). La TU 04.01.12.11 donne : CG 54 ou 53,5 → 2,5 ; 53,3 → 2,1 ; 53,1 → 1,7 ; 52,9 → 1,3 ; 52,7 → 0,9 ; 52,5 → 0,5 (le plugin interpole cette série).</p></div>
+<h3>Table 7 · Vref (case RLD, TU2B 11.50.01)</h3>
+<div class="scroll"><table class="num serre"><tr><th>Masse (t)</th><td>111</td><td>120</td><td>125</td><td>130</td><td>135</td><td>140</td><td>145</td><td>150</td><td>155</td><td>160</td><td>165</td><td>170</td><td>175</td><td>180</td></tr>
+<tr><th>Vref (kt)</th><td>162</td><td>168</td><td>172</td><td>175</td><td>179</td><td>182</td><td>185</td><td>188</td><td>191</td><td>194</td><td>197</td><td>201</td><td>204</td><td>207</td></tr></table></div>
+<p class="muted">Au-delà de 180 t, le plugin prolonge par 15,37 × √masse.</p>
+</section>
+<section id="exemple">
+<h2>Exemple réel : vol régulier Paris CDG → New York JFK</h2>
+<p>Carton rempli par un équipage Air France, comparé à ce que calcule le plugin avec les mêmes entrées.</p>
+<div class="scroll"><table><tr><th></th><th>Carton Air France</th><th>Carton NGR</th></tr>
+<tr><td><strong>Conditions</strong></td><td>CDG piste 27, F-BVFA, Z seuil 387 ft, QNH 1021, Zp 200 ft, vent 300/9, 13 °C</td><td>mêmes entrées</td></tr>
+<tr><td><strong>Masses</strong></td><td>ZFW 85,2 · ZFCG 52,0 · BLOC W 180,4 · T/O W 179,4 · T/O CG 54 · fuel 95,2</td><td>T/O W = BLOC − 1 t : identique</td></tr>
+<tr><td><strong>V1 / VR / V2</strong></td><td>152 / 198 / 221</td><td>154 / 197 / 221</td></tr>
+<tr><td><strong>A3</strong></td><td>13,4</td><td>12,9</td></tr>
+<tr><td><strong>P7 (123 | 4)</strong></td><td>400 | 394</td><td>402 | 396</td></tr>
+<tr><td><strong>FF (123 | 4)</strong></td><td>206 | 202</td><td>207 | 203</td></tr>
+<tr><td><strong>Ligne N2</strong></td><td>98,0 / 103,0 &lt; N2 &lt; 104,7</td><td>98,0 / 103,0 &lt; N2 &lt; 104,7</td></tr>
+<tr><td><strong>EGT</strong></td><td>792</td><td>791</td></tr>
+<tr><td><strong>RHT / RLD</strong></td><td>4 / 204</td><td>4 / 207</td></tr>
+<tr><td><strong>Trim</strong></td><td>colonne 54 entourée → 2,5</td><td>54 entouré → 2,5</td></tr>
+<tr><td><strong>VZ3 / VZRC3 TR / TS</strong></td><td>1600 / 184 / 195</td><td>à écrire</td></tr>
+<tr><td><strong>ΔT / REP MAN / N2</strong></td><td>72 / −16 / 96,0 (anti-bruit CDG)</td><td>à écrire</td></tr>
+<tr><td><strong>ZAC</strong></td><td>1000</td><td>à écrire</td></tr>
+</table></div>
+<p class="muted">Écarts : 1 à 3 kt sur V1/VR (Air France prenait la V1 au milieu de la plage de la piste), A3 0,5° (le plugin prend l'A3 de la table au lieu de la correction d'écart de masse), RLD 3 kt (table Vref différente de la table « surcharge » 04.01.70).</p>
+</section>
+<section id="rechauffe">
+<h2>Une réchauffe en panne</h2>
+<ul>
+  <li>Masse limite : la masse maximale autorisée <strong>diminuée de 7 %</strong> (notice carton, conditions limites). Le plugin l'écrit dans LIM P9 : 185,07 × 0,93 = 172,1 t.</li>
+  <li>Calcul des vitesses : entrer dans les tables avec la <strong>masse équivalente</strong> = masse réelle ÷ 0,93 (TU 04.02.18.01). Elle est écrite dans la case MASSE ÉQUIVALENTE ; pour l'appliquer, écrivez-la dans T/O W.</li>
+  <li>Case RHT : écrivez 3.</li>
+</ul>
+</section>
+<section id="limites">
+<h2>Ce que le plugin ne calcule pas</h2>
+<p>Pas de donnée fiable = case vide plutôt qu’un chiffre inventé. À vous de compléter :</p>
+<ul>
+  <li>Masse maxi perfos de la piste (tableaux de limitations, « Peter Pan », QNH bas) et ses corrections CG et antigivrage (étapes 1, 2, 4).</li>
+  <li>Plage de V1 de la piste : la V1 est calculée par la règle du MCDU NGR.</li>
+  <li>Vitesses anti-bruit JFK 31L (étape 8) et paramètres anti-bruit ΔT / REP MAN / N2 (étape 17).</li>
+  <li>VZ3 et VZRC3 (abaques non relevés).</li>
+  <li>Vref RLD +5 / +20 / +50 (table 04.01.70).</li>
+  <li>ZFCG, TRANS, Z SÉCU, ATIS, cheminement ZAC.</li>
+  <li>L'état de la piste (SEC / MOUILLÉE) ne change pas les vitesses.</li>
+</ul>
+</section>
+<section id="lexique">
+<h2>Lexique</h2>
+<div class="scroll"><table>
+<tr><td><strong>A3</strong></td><td>assiette 3 réacteurs à 35 ft</td><td><strong>ATIS</strong></td><td>information automatique de terrain</td></tr>
+<tr><td><strong>BLOC W / CG</strong></td><td>masse et centrage au bloc</td><td><strong>EGT</strong></td><td>température des gaz d'échappement</td></tr>
+<tr><td><strong>FF</strong></td><td>débit carburant par réacteur</td><td><strong>GTR4</strong></td><td>groupe turboréacteur n° 4</td></tr>
+<tr><td><strong>LIM P9</strong></td><td>conditions limites (partie 9 du Manuel de ligne)</td><td><strong>N2</strong></td><td>régime du compresseur haute pression</td></tr>
+<tr><td><strong>P7</strong></td><td>pression de sortie tuyère</td><td><strong>QFU</strong></td><td>orientation magnétique de la piste</td></tr>
+<tr><td><strong>REP MAN</strong></td><td>repère manette (anti-bruit)</td><td><strong>RHT</strong></td><td>réchauffes (post-combustion)</td></tr>
+<tr><td><strong>RLD</strong></td><td>Vref d'atterrissage immédiat après décollage</td><td><strong>T/O W / CG</strong></td><td>masse et centrage au lâcher des freins</td></tr>
+<tr><td><strong>TR / TS</strong></td><td>train rentré / train sorti</td><td><strong>TU</strong></td><td>Manuel TU d'Air France (performances)</td></tr>
+<tr><td><strong>VZ3</strong></td><td>vario 3 réacteurs à 35 ft</td><td><strong>VZRC3</strong></td><td>vitesse mini de pente positive, un réacteur en panne</td></tr>
+<tr><td><strong>ZAC</strong></td><td>cheminement en cas de panne</td><td><strong>ZFW / ZFCG</strong></td><td>masse et centrage sans carburant</td></tr>
+<tr><td><strong>Zp</strong></td><td>altitude pression</td><td><strong>ΔT</strong></td><td>temps entre top décollage et réduction</td></tr>
+</table></div>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<p class="muted">Documents Air France Concorde (© Air France). Valeurs recopiées pour la simulation ; aucune image reproduite.</p>
+<ul>
+  <li>Carton « DÉCOLLAGE » I700DT3417 (vierge et vol régulier CDG-JFK).</li>
+  <li>Manuel TU, Procédures normales II-06.90.01 et .02 « Carton de décollage » (rév. 28) : rôle des cases 1 à 32.</li>
+  <li>TU réduite 04.01.13.01 : carton manuel / guide de calcul (13 juin 2002).</li>
+  <li>TU réduite 04.01.12.09 à .11 : V2 / A3 / VR, corrections et minima, centrage et trim.</li>
+  <li>TU réduite 04.01.14.05 à .16 : P7, FF, N2, EGT, VZRC3, VZ3.</li>
+  <li>TU réduite 04.02.18.01 : une réchauffe inopérante. Aide-mémoire 01.00.50.02.</li>
+  <li>Manuel TU 2B 11.25 (procédures anti-bruit) et 11.50.01 (Vref).</li>
+</ul>
+<p><a href="PURISTE_FR.html">&larr; Retour au mode puriste</a></p>
+</section>
+</main>
+</body>
+</html>

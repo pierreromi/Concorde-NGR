@@ -2,7 +2,7 @@ CONCORDE NGR - LISEZ-MOI (francais)                                   English be
 ====================================
 
 !!! VERSION BETA (V1.4) : encore en phase de test, il reste certainement des erreurs.
-    Merci de les signaler sur Discord (#bug-reports) avec votre Log.txt.
+    Merci de les signaler sur Discord (https://discord.gg/k2RrPg774c, salon #bug-reports) : dites ce qui s'est passe et ce que vous faisiez.
     - Approche RNAV geree : EN TEST. Elle fonctionne, mais quelques petits problemes sont connus ;
       ils seront corriges dans les prochaines versions. Pour une approche critique, preferez l'ILS.
     - Installation et MISES A JOUR : installer\Concorde_NGR_Installer.exe (nouveau en V1.31).
@@ -43,7 +43,7 @@ le restaurer et l'autoriser : ces fichiers ne contiennent rien de dangereux.
 
 Desinstaller : Concorde_NGR_Installer.exe bouton DESINSTALLER (ou installer.bat option 4).
 Detail de chaque modification : installer\LISTE_DES_MODIFICATIONS.txt
-Bug : indiquer la version d'X-Plane et joindre X-Plane 12\Log.txt.
+Bug : dire ce qui s'est passe, ce que vous faisiez et la version d'X-Plane (une capture d'ecran aide).
 
 Profils d'aile CONCORDE_DELTA1_NGR_V5 et CONCORDE_DELTA2_NGR_V5 : creation Concorde NGR (Pierre Romi),
 licence Creative Commons BY 4.0 : reutilisation libre, y compris dans un add-on payant,
@@ -54,7 +54,7 @@ CONCORDE NGR - README (English)
 ===============================
 
 !!! BETA VERSION (V1.4): still being tested, there are certainly some errors left.
-    Please report them on Discord (#bug-reports) with your Log.txt.
+    Please report them on Discord (https://discord.gg/k2RrPg774c, #bug-reports channel): say what happened and what you were doing.
     - Managed RNAV approach: IN TESTING. It works, but a few small issues are known;
       they will be fixed in the next versions. For a critical approach, prefer the ILS.
     - Installation and UPDATES: installer\Concorde_NGR_Installer.exe (new in V1.31).
@@ -94,7 +94,7 @@ If your antivirus quarantines a file (.bat or .xpl), restore and allow it: these
 
 Uninstall: Concorde_NGR_Installer.exe UNINSTALL button (or installer.bat option 4).
 Details of every change: installer\LIST_OF_CHANGES.txt
-Bug: give your X-Plane version and attach X-Plane 12\Log.txt.
+Bug: say what happened, what you were doing and your X-Plane version (a screenshot helps).
 
 Airfoils CONCORDE_DELTA1_NGR_V5 and CONCORDE_DELTA2_NGR_V5: a Concorde NGR creation (Pierre Romi),
 Creative Commons BY 4.0 licence: free to reuse, including in a payware add-on,

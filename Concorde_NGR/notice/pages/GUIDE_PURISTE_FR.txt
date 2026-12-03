@@ -130,4 +130,4 @@ LES BONS REFLEXES
 - Rechauffe coupee vers M1,70.
 - Surveillez toujours la temperature au nez (TMO 127 degres C) et les barber poles.
 
-Problemes : Discord #bug-reports avec votre Log.txt.
+Problemes : Discord https://discord.gg/k2RrPg774c (salon #bug-reports) (dites ce qui s'est passe et ce que vous faisiez).

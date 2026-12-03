@@ -4,10 +4,10 @@ images/intro_ngb.png|3839056520
 notice/NOTICE.html|3938918124
 notice/pages/CARTON_DECOLLAGE_EN.html|1294833828
 notice/pages/CARTON_DECOLLAGE_FR.html|3049458794
-notice/pages/GUIDE_PURISTE_EN.txt|237320312
-notice/pages/GUIDE_PURISTE_FR.txt|2648908613
-notice/pages/NOTICE_EN.html|444976751
-notice/pages/NOTICE_FR.html|569456236
+notice/pages/GUIDE_PURISTE_EN.txt|2379610233
+notice/pages/GUIDE_PURISTE_FR.txt|3367078942
+notice/pages/NOTICE_EN.html|2341828504
+notice/pages/NOTICE_FR.html|2714506767
 notice/pages/PURISTE_EN.html|3842535381
 notice/pages/PURISTE_FR.html|3984534971
 notice/pages/images/capture_arrival.png|4102360121
@@ -88,4 +88,4 @@ voix/espeak-ng-data/lang/roa/pap|3055136120
 voix/espeak-ng-data/lang/roa/pt|1417497989
 voix/espeak-ng-data/lang/roa/pt-BR|3722299260
 voix/espeak-ng-data/lang/roa/ro|3190424600
-win_x64/Concorde_NGR.xpl|682418060
+win_x64/Concorde_NGR.xpl|2743660535

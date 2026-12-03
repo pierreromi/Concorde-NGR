@@ -115,4 +115,4 @@ GOOD HABITS
 - Reheat off around M1.70.
 - Always watch the nose temperature (TMO 127 degC) and the barber poles.
 
-Problems: Discord #bug-reports with your Log.txt.
+Problems: Discord https://discord.gg/k2RrPg774c (#bug-reports channel) (say what happened and what you were doing).

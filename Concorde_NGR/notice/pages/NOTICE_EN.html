@@ -55,12 +55,12 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - User manual</h1>
-  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.4</strong> · 3 Dec 2026</div>
+  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.5</strong> · 6 Dec 2026</div>
   <div class="lang"><a href="NOTICE_FR.html">Français</a><a class="on" href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Beta version.</strong> Concorde NGR V1.4 is still being tested: there are certainly some errors left. Please report them on <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, #bug-reports channel): just say what happened and what you were doing.
+  <strong>⚠️ Beta version.</strong> Concorde NGR V1.5 is still being tested: there are certainly some errors left. Please report them on <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, #bug-reports channel): just say what happened and what you were doing.
   <ul>
     <li><strong>Managed RNAV approach: in testing.</strong> It works, but a few small issues are known; they will be fixed in the next versions. For a critical approach, prefer the ILS.</li>
     <li><strong>Installation and updates: <code>Concorde_NGR_Installer.exe</code></strong> (new in V1.31, see <a href="#installation">Installation</a>). <code>installer.bat</code> is still available to install without Internet.</li>
@@ -695,12 +695,13 @@
     <tr><td>V1.31</td><td>2 Dec 2026</td><td><strong>New installer <code>Concorde_NGR_Installer.exe</code></strong> (install, update of the changed files only from GitHub, uninstall); <strong>autopilot</strong>: A330-like roll and more precise pitch (ACF settings), 30° bank everywhere; chart: WIND line (advised level from the wind); managed supersonic climb limited to 4,000 ft/min, cruise climb to 1,500 ft/min; the COST INDEX no longer chooses the level; <strong>COST INDEX 100 = M2.00, 200 = M2.10</strong>.</td></tr>
     <tr><td>V1.32</td><td>3 Dec 2026</td><td><strong>X-Plane voice by default</strong> (XPLMSpeakString); realistic Piper voices optional in the installer; installed and new version in MCDU OPTIONS 2/2; installer copied into the plugin.</td></tr>
     <tr><td>V1.41</td><td>3 Dec 2026</td><td><strong>Fix:</strong> on any aircraft other than the Concorde FXP, the NGR plugin switches itself to purist mode and does nothing (no more NGR page on another aircraft's screen, autopilot and thrust left alone). Back on the Concorde: your usual mode returns.</td></tr>
+    <tr><td>V1.5</td><td>6 Dec 2026</td><td><strong>Purist mode: new MAX CLIMB / MAX CRUISE climb</strong> following the Air France manual (TU2A II-06.41 to 06.43): continuous climb, no steps (up to 3,500 ft/min); when MAX CLIMB is pressed, the autothrottle is set once (530 kt, AT1 ON, IAS ACQ); MAX CRUISE engaged at M2.00, at the TMO or around FL502; autothrottle MACH HOLD at M2.05 at most; throttles left to the pilot; switching MAX CLIMB off also switches MAX CRUISE off. <strong>Visible afterburner</strong> (flames at the nozzles, installed by <code>Concorde_NGR_Installer.exe</code> from the Laminar F-14 Tomcat supplied with X-Plane 12). Various fixes.</td></tr>
 <tr><td>V1.4</td><td>3 Dec 2026</td><td><strong>TAKE-OFF card</strong> (Air France style, CONCORDE NGR header: V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim, every box can be written by hand); <strong>handwriting</strong> on the take-off and landing cards; manual: <a href="PURISTE_EN.html">Purist mode</a> page (guide, chart, cards) and <a href="CARTON_DECOLLAGE_EN.html">Take-off card</a> page (Air France tables and explanations), NGR background; the manual is now in <code>plugins\Concorde_NGR\notice</code>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.4 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.5 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
 </body>
 </html>

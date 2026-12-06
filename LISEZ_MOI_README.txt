@@ -1,7 +1,7 @@
 CONCORDE NGR - LISEZ-MOI (francais)                                   English below
 ====================================
 
-!!! VERSION BETA (V1.4) : encore en phase de test, il reste certainement des erreurs.
+!!! VERSION BETA (V1.5) : encore en phase de test, il reste certainement des erreurs.
     Merci de les signaler sur Discord (https://discord.gg/k2RrPg774c, salon #bug-reports) : dites ce qui s'est passe et ce que vous faisiez.
     - Approche RNAV geree : EN TEST. Elle fonctionne, mais quelques petits problemes sont connus ;
       ils seront corriges dans les prochaines versions. Pour une approche critique, preferez l'ILS.
@@ -53,7 +53,7 @@ a condition de citer "Concorde NGR - Pierre Romi".
 CONCORDE NGR - README (English)
 ===============================
 
-!!! BETA VERSION (V1.4): still being tested, there are certainly some errors left.
+!!! BETA VERSION (V1.5): still being tested, there are certainly some errors left.
     Please report them on Discord (https://discord.gg/k2RrPg774c, #bug-reports channel): say what happened and what you were doing.
     - Managed RNAV approach: IN TESTING. It works, but a few small issues are known;
       they will be fixed in the next versions. For a critical approach, prefer the ILS.

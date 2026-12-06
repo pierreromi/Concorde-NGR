@@ -53,8 +53,13 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 4. MAX CLIMB (SUPERSONIC CLIMB)
 -------------------------------
 1. With AP1 or AP2 engaged, press MAX CLIMB when the aircraft is above M1.3, stabilised level.
-2. The plugin takes over: it switches AT1/AT2 off and moves the throttles itself (you see the thrust levers move); full thrust, climb at the limit speed (VMO or TMO); V/S up to 3,000 ft/min (5,000 above M1.7); it does not exceed the manual cruise Mach (M2.00 at most, less in warm air).
-   Why: like Air France: flying along the VMO gives the fastest and most economical climb.
+2. The plugin sets the autothrottle ONCE: speed 530 kt, AT1 ON, then IAS ACQ.
+   After that it only flies the climb:
+   - always positive, no steps, up to 3,500 ft/min;
+   - depending on the Mach and on how much the aircraft still accelerates (if it no longer accelerates, it climbs more slowly);
+   - it does not exceed M2.00 in MAX CLIMB.
+   Throttles and autothrottle are yours.
+   Why: like Air France (TU2A II-06.41). Flying along the VMO gives the fastest and most economical climb.
 3. Around M1.70: reheat off. The plugin never touches the reheat: it is your job.
    Why: from there the air intakes and the Olympus engines are very efficient; dry thrust is enough and reheat would only burn fuel.
 4. Around M1.80 - M1.90: CLIMB / CRUISE selector on CRUISE.
@@ -64,11 +69,11 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 
 5. MAX CRUISE (CRUISE-CLIMB)
 ----------------------------
-1. MAX CRUISE engages automatically at the end of MAX CLIMB.
-2. The plugin holds at most Mach 2.04 in the best conditions; otherwise, depending on temperature, weight and altitude, the speed adapts to fly at the best distance per tonne (speed x lift-to-drag / fuel burn).
+1. MAX CRUISE engages automatically (TU2A II-06.43): at M2.00, at the TMO, or around FL502 if the speed stays below the VMO. If Colimata does not do it, the plugin switches it on.
+2. The plugin presses the autothrottle MACH HOLD ONCE at Mach 2.05 at most (earlier in warm air: at the TMO Mach). The autothrottle then holds that Mach.
    On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above M2.00 fuel burn increases (about +2.5 % at M2.05).
-   Why: beyond Mach 2.04, kinetic heating exceeds the 127 degC TMO at the nose; the aluminium structure must not get any hotter. In warm air the limit is reached earlier, so the Mach is lower.
-3. Mach 2.04 is a safety margin: you may adapt your speed if the TMO is not reached. To do so, switch MAX CRUISE off and manage the speed on the autopilot panel; MAX CLIMB will carry on climbing.
+   Why Mach 2.05: beyond it, the engines cannot go faster and kinetic heating exceeds the 127 degC TMO at the nose. In warm air the limit is reached earlier, so the Mach is lower.
+3. You may choose a lower Mach with the autothrottle: the plugin keeps managing the climb. Switching MAX CLIMB off also switches MAX CRUISE off.
 4. The aircraft follows the TU2B cruise-climb level: it climbs slowly as it gets lighter (typically FL500 to FL580).
    Why: the optimum altitude depends on weight. Burning fuel makes the aircraft lighter and its best level rises. The real Concorde did not cruise in steps.
 5. CG: check that it has moved aft (FLIGHT mode).
@@ -78,8 +83,8 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 
 6. TAKING OVER
 --------------
-1. Move a throttle or the stick, or press another mode (V/S, ALT HOLD, IAS, PITCH HOLD, GLIDE, LAND, GO AROUND): the plugin lets go and switches AT1/AT2 back on. Press MAX CLIMB again to give it back control.
-2. Hardware throttle: do not touch it during MAX CLIMB / MAX CRUISE (moving it = taking over). Before taking over, set it roughly to the on-screen lever position to avoid a thrust jump.
+1. Move the stick, or press another autopilot mode (V/S, ALT HOLD, PITCH HOLD, GLIDE, LAND, GO AROUND): the plugin lets go of the climb. Press MAX CLIMB again to give it back control.
+2. Throttles (V1.5): they are yours and the autothrottle's; moving them no longer makes the plugin let go. Reheat is never touched.
 
 
 7. DESCENT AND DECELERATION

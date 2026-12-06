@@ -55,12 +55,12 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - Notice d'emploi</h1>
-  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.4</strong> · 03/12/2026</div>
+  <div class="muted">MCDU pour X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.5</strong> · 06/12/2026</div>
   <div class="lang"><a class="on" href="NOTICE_FR.html">Français</a><a href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Version bêta.</strong> Le Concorde NGR V1.4 est encore en phase de test : il reste certainement des erreurs. Merci de les signaler sur <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, salon #bug-reports) : dites simplement ce qui s'est passé et ce que vous faisiez.
+  <strong>⚠️ Version bêta.</strong> Le Concorde NGR V1.5 est encore en phase de test : il reste certainement des erreurs. Merci de les signaler sur <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, salon #bug-reports) : dites simplement ce qui s'est passé et ce que vous faisiez.
   <ul>
     <li><strong>Approche RNAV gérée : en test.</strong> Elle fonctionne, mais quelques petits problèmes sont connus ; ils seront corrigés dans les prochaines versions. Pour une approche critique, préférez l'ILS.</li>
     <li><strong>Installation et mises à jour : <code>Concorde_NGR_Installer.exe</code></strong> (nouveau en V1.31, voir <a href="#installation">Installation</a>). <code>installer.bat</code> reste disponible pour installer sans Internet.</li>
@@ -695,12 +695,13 @@
     <tr><td>V1.31</td><td>02/12/2026</td><td><strong>Nouvel installateur <code>Concorde_NGR_Installer.exe</code></strong> (installation, mise à jour des seuls fichiers changés depuis GitHub, désinstallation) ; <strong>pilote automatique</strong> : roulis type A330 et tangage plus précis (réglages de l'ACF), inclinaison 30° partout ; abaque : ligne VENT (niveau conseillé selon le vent) ; montée supersonique gérée limitée à 4 000 ft/min, croisière ascendante à 1 500 ft/min ; le COST INDEX ne choisit plus le niveau ; <strong>COST INDEX 100 = M2,00, 200 = M2,10</strong>.</td></tr>
     <tr><td>V1.32</td><td>03/12/2026</td><td><strong>Voix X-Plane de base</strong> (XPLMSpeakString) ; voix Piper réalistes en option dans l'installateur ; version installée et nouvelle version dans MCDU OPTIONS 2/2 ; installateur copié dans le plugin.</td></tr>
     <tr><td>V1.41</td><td>03/12/2026</td><td><strong>Correctif :</strong> sur un autre avion que le Concorde FXP, le plugin NGR passe tout seul en mode puriste et ne fait plus rien (plus de page NGR sur l'écran d'un autre avion, pilote automatique et poussée non touchés). Retour au Concorde : votre mode habituel revient.</td></tr>
+    <tr><td>V1.5</td><td>06/12/2026</td><td><strong>Mode puriste : nouvelle montée MAX CLIMB / MAX CRUISE</strong> selon le manuel Air France (TU2A II-06.41 à 06.43) : montée continue, sans paliers (jusqu'à 3 500 ft/min) ; à l'appui sur MAX CLIMB, auto-manette réglée une fois (530 kt, AT1 ON, IAS ACQ) ; MAX CRUISE allumé à M2,00, à la TMO ou vers FL502 ; MACH HOLD de l'auto-manette à M2,05 au plus ; manettes laissées au pilote ; éteindre MAX CLIMB éteint MAX CRUISE. <strong>Post-combustion visible</strong> (flammes aux tuyères, installée par <code>Concorde_NGR_Installer.exe</code> à partir du F-14 Tomcat de Laminar fourni avec X-Plane 12). Corrections diverses.</td></tr>
 <tr><td>V1.4</td><td>03/12/2026</td><td><strong>Carton DÉCOLLAGE</strong> (style Air France, en-tête CONCORDE NGR : V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim, toutes les cases à écrire à la main) ; <strong>écriture manuscrite</strong> sur les cartons décollage et atterrissage ; notice : pages <a href="PURISTE_FR.html">Mode puriste</a> (guide, abaque, cartons) et <a href="CARTON_DECOLLAGE_FR.html">Carton décollage</a> (tables et explications Air France), arrière-plan NGR ; la notice est maintenant dans <code>plugins\Concorde_NGR\notice</code>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.4 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · notice V1.5 · <a href="NOTICE_EN.html" style="color:var(--acc)">English version</a></footer>
 </body>
 </html>

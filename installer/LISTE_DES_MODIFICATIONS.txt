@@ -23,7 +23,7 @@ ACF original de reference : MD5 2a219391158d87e35bd5304b46c69254
   airfoils\CONCORDE_DELTA2_NGR_V5.afl        profil d'aile declare dans l'ACF
   Plugin (si accepte) : X-Plane 12\Resources\plugins\Concorde_NGR\ (dossier complet).
 
-3. LIGNES DE CONCORDE_FXP.acf MODIFIEES (26) ET AJOUTEES (13)
+3. LIGNES DE CONCORDE_FXP.acf MODIFIEES (30) ET AJOUTEES (13)
   Ligne = numero dans l'ACF original. Format : cle   ancienne valeur  ->  nouvelle valeur
   -- Profils d'aile (airfoils)
    11600  P _wing/0/_afl_file_1                CONCORDE_DELTA1.afl  ->  CONCORDE_DELTA1_NGR_V5.afl
@@ -42,6 +42,10 @@ ACF original de reference : MD5 2a219391158d87e35bd5304b46c69254
     8671  P _body/0/_part_area_rule            0.949999988  ->  0.300000000
    10142  P _body/1/_part_area_rule            1.000000000  ->  0.300000000
   -- Autres
+   10177  P _engn/0/_part_z                    145.406814575  ->  155.800000000
+   10196  P _engn/1/_part_z                    145.406814575  ->  155.800000000
+   10215  P _engn/2/_part_z                    145.406814575  ->  155.800000000
+   10234  P _engn/3/_part_z                    145.406814575  ->  155.800000000
    27006  P acf/_ott_asi_kts_off_for_full_def  50.000000000  ->  60.000000000
    27008  P acf/_ott_asi_thro_per_sec          0.400000006  ->  0.150000006
    27015  P acf/_ott_phi_deg_off_for_full_def  13.000000000  ->  3.000000000
@@ -69,6 +73,21 @@ ACF original de reference : MD5 2a219391158d87e35bd5304b46c69254
           P _obja/44/_v10_att_z_acf_prt_ref 0.000000000
           P _obja/44/_v10_is_internal 5125
           P _obja/44/_v10_steers_with_gear 0
+  -- Post-combustion (V1.5, installateur .exe seulement) : 13 lignes AJOUTEES juste apres le bloc tablette, "P _obja/count" a N+2
+     Seulement si le F-14 Tomcat de Laminar est present : l'installateur copie sa texture et construit ngb_particles.pss chez vous.
+          P _obja/45/_obj_flags 20
+          P _obja/45/_v10_att_body -1
+          P _obja/45/_v10_att_file_stl ngb_particles/ngb_particles.obj
+          P _obja/45/_v10_att_gear -1
+          P _obja/45/_v10_att_phi_ref 0.000000000
+          P _obja/45/_v10_att_psi_ref 0.000000000
+          P _obja/45/_v10_att_the_ref 0.000000000
+          P _obja/45/_v10_att_wing -1
+          P _obja/45/_v10_att_x_acf_prt_ref 0.000000000
+          P _obja/45/_v10_att_y_acf_prt_ref 0.000000000
+          P _obja/45/_v10_att_z_acf_prt_ref 0.000000000
+          P _obja/45/_v10_is_internal 4
+          P _obja/45/_v10_steers_with_gear 0
 
 4. FAIRE A LA MAIN (option 3)
   a. Fermer X-Plane. Copier CONCORDE_FXP.acf en CONCORDE_FXP.acf.originalconcorde (sauvegarde).

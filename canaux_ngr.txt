@@ -1,4 +1,4 @@
 # versions proposees par Concorde_NGR_Installer.exe (lu sur la branche main)
 STABLE v1.5-beta
-BETA v1.5-beta
-INSTALLATEUR 633737878bbdbf75a7297d06caa13a21129a13a24b96aa0d01325ab45f08499c
+BETA v1.51-beta
+INSTALLATEUR 486d3ebbc3c67a905ad334297c25839d91e05207d8152327026196f273781e09

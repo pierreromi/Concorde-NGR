@@ -75,9 +75,10 @@ Sur l'abaque, votre trace doit rejoindre la courbe du manuel.
 5. MAX CRUISE (croisiere ascendante)
 ------------------------------------
 1. MAX CRUISE s'enclenche automatiquement (TU2A II-06.43) : a M2,00, a la TMO, ou vers FL502 si la vitesse reste sous la VMO. Si Colimata ne le fait pas, le plugin l'allume.
-2. Le plugin appuie UNE FOIS sur MACH HOLD de l'auto-manette a Mach 2,05 au plus (plus tot en air chaud : au Mach de la TMO). L'auto-manette tient ensuite ce Mach.
+2. Le plugin appuie UNE FOIS sur MACH HOLD de l'auto-manette a Mach 2,02 au plus (plus tot en air chaud : au Mach de la TMO). L'auto-manette tient ensuite ce Mach.
    Sur le Concorde, voler vite est l'economie : grace aux entrees d'air et au rendement de l'Olympus, on parcourt environ 57 NM par tonne a M2 contre 23 a M0,95 ; au-dela de M2,00 la consommation augmente (environ +2,5 % a M2,05).
-   Pourquoi Mach 2,05 : au-dela, les moteurs ne permettent pas d'aller plus vite, et l'echauffement cinetique depasse la TMO de 127 degres C au nez. En air chaud, la limite est atteinte plus tot, donc le Mach est plus bas.
+   Pourquoi Mach 2,02 : marge sous la limite d'alarme de survitesse de l'avion (~M2,04). Plus vite = a la main, jusqu'a Mach 2,05 au plus :
+   au-dela, les moteurs ne permettent pas d'aller plus vite, et l'echauffement cinetique depasse la TMO de 127 degres C au nez. En air chaud, la limite est atteinte plus tot, donc le Mach est plus bas.
    Vous pouvez choisir un Mach plus bas avec l'auto-manette : le plugin continue de gerer la montee. Eteindre MAX CLIMB eteint aussi MAX CRUISE.
 3. L'avion suit le niveau de croisiere ascendante du TU2B : il monte doucement en s'allegeant (typiquement du FL500 au FL580).
    Pourquoi : l'altitude optimale depend de la masse. En brulant son carburant, l'avion s'allege et son meilleur niveau monte. Le vrai Concorde ne faisait pas de paliers en croisiere.

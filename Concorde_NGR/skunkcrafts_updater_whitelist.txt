@@ -4,12 +4,12 @@ images/intro_ngb.png|3839056520
 notice/NOTICE.html|3938918124
 notice/pages/CARTON_DECOLLAGE_EN.html|1294833828
 notice/pages/CARTON_DECOLLAGE_FR.html|3049458794
-notice/pages/GUIDE_PURISTE_EN.txt|1582381523
-notice/pages/GUIDE_PURISTE_FR.txt|987645261
+notice/pages/GUIDE_PURISTE_EN.txt|3974137324
+notice/pages/GUIDE_PURISTE_FR.txt|3411344126
 notice/pages/NOTICE_EN.html|3731979223
 notice/pages/NOTICE_FR.html|1646820480
-notice/pages/PURISTE_EN.html|65510537
-notice/pages/PURISTE_FR.html|2260464012
+notice/pages/PURISTE_EN.html|1309795212
+notice/pages/PURISTE_FR.html|2162578159
 notice/pages/images/capture_arrival.png|4102360121
 notice/pages/images/capture_carton_deco.png|2853483567
 notice/pages/images/capture_data.png|2974128376
@@ -45,4 +45,4 @@ sounds/ngb_click3.wav|3561949968
 sounds/ngb_ding2.wav|3106332657
 sounds/ngb_intro.wav|4184945165
 sounds/ngb_warning.wav|3170355789
-win_x64/Concorde_NGR.xpl|1378923600
+win_x64/Concorde_NGR.xpl|2068095552

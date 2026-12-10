@@ -70,9 +70,10 @@ Enable: Plugins > Concorde_NGR > Purist mode (no MCDU). The tick works immediate
 5. MAX CRUISE (CRUISE-CLIMB)
 ----------------------------
 1. MAX CRUISE engages automatically (TU2A II-06.43): at M2.00, at the TMO, or around FL502 if the speed stays below the VMO. If Colimata does not do it, the plugin switches it on.
-2. The plugin presses the autothrottle MACH HOLD ONCE at Mach 2.05 at most (earlier in warm air: at the TMO Mach). The autothrottle then holds that Mach.
+2. The plugin presses the autothrottle MACH HOLD ONCE at Mach 2.02 at most (earlier in warm air: at the TMO Mach). The autothrottle then holds that Mach.
    On Concorde, flying fast is the economy: thanks to the air intakes and the Olympus efficiency, you cover about 57 NM per tonne at M2 against 23 at M0.95; above M2.00 fuel burn increases (about +2.5 % at M2.05).
-   Why Mach 2.05: beyond it, the engines cannot go faster and kinetic heating exceeds the 127 degC TMO at the nose. In warm air the limit is reached earlier, so the Mach is lower.
+   Why Mach 2.02: a margin below the aircraft overspeed warning limit (~M2.04). Faster = by hand, up to Mach 2.05 at most:
+   beyond it, the engines cannot go faster and kinetic heating exceeds the 127 degC TMO at the nose. In warm air the limit is reached earlier, so the Mach is lower.
 3. You may choose a lower Mach with the autothrottle: the plugin keeps managing the climb. Switching MAX CLIMB off also switches MAX CRUISE off.
 4. The aircraft follows the TU2B cruise-climb level: it climbs slowly as it gets lighter (typically FL500 to FL580).
    Why: the optimum altitude depends on weight. Burning fuel makes the aircraft lighter and its best level rises. The real Concorde did not cruise in steps.

@@ -55,15 +55,15 @@
 <body>
 <header>
   <h1>Concorde <span>NGR</span> - User manual</h1>
-  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.5</strong> · 6 Dec 2026</div>
+  <div class="muted">MCDU for X-Plane 12 · Concorde FXP (Colimata) · <strong>version V1.60</strong> · 18 Dec 2026</div>
   <div class="lang"><a href="NOTICE_FR.html">Français</a><a class="on" href="NOTICE_EN.html">English</a></div>
 </header>
 <!-- SECTION: AVERTISSEMENT_BETA -->
 <div class="box warn" style="max-width:980px;margin:12px auto">
-  <strong>⚠️ Beta version.</strong> Concorde NGR V1.5 is still being tested: there are certainly some errors left. Please report them on <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, #bug-reports channel): just say what happened and what you were doing.
+  <strong>⚠️ Reporting a problem.</strong> Concorde NGR V1.60 may still contain some errors. Please report them on <a href="https://discord.gg/k2RrPg774c">Discord</a> (https://discord.gg/k2RrPg774c, #bug-reports channel): just say what happened and what you were doing.
   <ul>
     <li><strong>Managed RNAV approach: in testing.</strong> It works, but a few small issues are known; they will be fixed in the next versions. For a critical approach, prefer the ILS.</li>
-    <li><strong>Installation and updates: <code>Concorde_NGR_Installer.exe</code></strong> (new in V1.31, see <a href="#installation">Installation</a>). <code>installer.bat</code> is still available to install without Internet.</li>
+    <li><strong>Installation and updates: <code>Concorde_NGR_Installer.exe</code> only</strong> (see <a href="#installation">Installation</a>). <strong>Since V1.60, Skunkcrafts is no longer used.</strong> <code>installer.bat</code> is still available to install without Internet.</li>
   </ul>
 </div>
 <!-- FIN: AVERTISSEMENT_BETA -->
@@ -77,7 +77,9 @@
   <a href="#installation">Installation</a>
   <a href="#ecran">Screen and keys</a>
   <a href="#pages">The pages</a>
+  <a href="#p-vatsim">VATSIM and ATC</a>
   <a href="#sommeil">Sleep</a>
+  <a href="#porte-documents">Flight engineer folder</a>
   <a href="PURISTE_EN.html">Purist mode</a>
   <a href="PURISTE_EN.html#fenetres-plugin">Chart and cards</a>
   <a href="#surveillance-fms">FMS watch</a>
@@ -115,7 +117,7 @@
   <h2>Installation</h2>
   <p><strong>Requirements:</strong> X-Plane 12.4.4 or later only, Windows 64-bit, Colimata Concorde FXP version 3.53. <strong>X-Plane must be closed</strong> during installation.</p>
   <p><strong>Not compatible with X-Plane 11</strong> (the plugin uses the X-Plane 12 interface, and the required Concorde FXP v3.53 is an X-Plane 12 aircraft).</p>
-  <div class="box ok"><strong>New (V1.31): <code>Concorde_NGR_Installer.exe</code></strong> installs, <strong>updates</strong> and uninstalls. It downloads the version from GitHub and takes <strong>only the files that changed</strong> (each file is checked before it replaces the old one). This single file is enough: for each new version, run it again and click <strong>UPDATE</strong>. It shows what's new, offers the stable or beta version, updates itself, and the <strong>REPAIR</strong> button checks every installed file. Unlike Skunkcrafts, it also updates the ACF and the cockpit: it rebuilds the ACF from the original backup (<code>.originalconcorde</code>) and keeps a copy of the previous ACF (<code>.ngr_avant_maj</code>). The manual goes into <code>Concorde_NGR_documents</code>, next to it.</div>
+  <div class="box ok"><strong>New (V1.31): <code>Concorde_NGR_Installer.exe</code></strong> installs, <strong>updates</strong> and uninstalls. It downloads the version from GitHub and takes <strong>only the files that changed</strong> (each file is checked before it replaces the old one). This single file is enough: for each new version, run it again and click <strong>UPDATE</strong>. It shows what's new, offers the stable or beta version, updates itself, and the <strong>REPAIR</strong> button checks every installed file. It also updates the ACF and the cockpit: it rebuilds the ACF from the original backup (<code>.originalconcorde</code>) and keeps a copy of the previous ACF (<code>.ngr_avant_maj</code>). The manual goes into <code>Concorde_NGR_documents</code>, next to it.<br><strong>Since V1.60, Skunkcrafts is no longer used</strong>: updates are done with this installer only. When a new version is out, a message tells you when the Concorde loads.</div>
   <p class="muted">Without Internet, <code>installer\installer.bat</code> (below) installs the content of the zip.</p>
   <ol class="steps">
     <li><strong>Extract</strong> the whole zip into a separate folder (not directly into X-Plane).<br><span class="muted">Tip: before extracting, right-click the zip &gt; Properties &gt; tick "Unblock" &gt; OK. Windows will no longer block the .bat files (see <a href="#depannage">Troubleshooting</a>).</span></li>
@@ -246,8 +248,9 @@
       <tr><th>Key</th><th>Line</th><th>Function</th></tr>
       <tr><td>L1</td><td>PAX</td><td>0 to 100.</td></tr>
       <tr><td>R1</td><td>CARGO</td><td>0 to 4.3 t.</td></tr>
+      <tr><td>R2</td><td>RESET F-PLN</td><td><strong>New (V1.60)</strong>: clears the loaded flight plan, after confirmation.</td></tr>
       <tr><td>—</td><td>ZFW/TOW · DIST/WIND</td><td>Weights (orange if too heavy), distance and head (HD) or tail (TL) wind.</td></tr>
-      <tr><td>—</td><td>TRIP/RESERVE · MACH/FL</td><td>Trip fuel, reserve, computed Mach/FL. Air France reserves (TU2B manual): alternate 6.0 t, 30 min holding 6.4 t, 5 % route reserve, taxi 1 t.</td></tr>
+      <tr><td>—</td><td>TRIP/RESERVE · MACH/FL</td><td>Trip fuel, reserve, computed Mach/FL. In ASCENDING cruise, the computation follows the manual cruise climb (TU2B) at the COST INDEX Mach, with the climb distance at the planned take-off mass (V1.60). The line above FUEL ONLY&gt; shows distance and wind (e.g. <code>3301NM HD37</code>). Air France reserves (TU2B manual): alternate 6.0 t, 30 min holding 6.4 t, 5 % route reserve, taxi 1 t.</td></tr>
       <tr><td>—</td><td>COMPUTED FUEL</td><td>Fuel computed by NGR. Above 95 t: same orange alert as SIMBRIEF.</td></tr>
       <tr><td>L5</td><td>FUEL TO LOAD</td><td>Defaults to the computation; you can enter 1 to 95 t. <kbd>CLR</kbd> goes back to the computation. Loading never exceeds 95 t.</td></tr>
       <tr><td>R4</td><td>FUEL ONLY&gt;</td><td>Loads the fuel only.</td></tr>
@@ -537,7 +540,7 @@
   <h3 id="p-data">DATA and ENGINEER</h3>
   <div class="page">
     <div>
-      <p><strong>DATA INDEX 1/2</strong>: on the left OPTIONS, SIMBRIEF, FUEL, FMS FILES, ENGINEER; on the right shortcuts DIRECT TO, FLIGHT PLAN, PERFORMANCE, RADIO NAV, FUEL PRED, INIT. <strong>2/2</strong> (<kbd>▼</kbd>): POSITION MONITOR (latitude, longitude, speeds, heading, altitude, Mach).</p>
+      <p><strong>DATA INDEX 1/2</strong>: on the left OPTIONS, SIMBRIEF, FUEL, FMS FILES, ENGINEER; on the right shortcuts DIRECT TO, FLIGHT PLAN, PERFORMANCE, RADIO NAV, FUEL PRED, INIT. <strong>2/2</strong> (<kbd>▼</kbd>): POSITION MONITOR (latitude, longitude, speeds, heading, altitude, Mach). <strong>VATSIM</strong> (L6, under ENGINEER): see <a href="#p-vatsim">VATSIM and ATC</a>.</p>
       <p><strong>ENGINEER</strong>:</p>
       <table>
         <tr><th>Line</th><th>Function</th></tr>
@@ -549,6 +552,36 @@
     <figure><img src="images/capture_data.png" alt="DATA INDEX page"><figcaption>DATA INDEX 1/2.</figcaption></figure>
   </div>
 <!-- FIN: PAGE_DATA_INGENIEUR -->
+
+<!-- SECTION: PAGE_VATSIM_ATC (18/12/2026, V1.60) -->
+  <h3 id="p-vatsim">VATSIM and ATC (new in V1.60)</h3>
+  <p>Through <em>DATA &gt; VATSIM</em>. One page gathers: <strong>L1 &lt;VATSIM RADAR</strong>, <strong>L2 &lt;ACARS WEATHER</strong>, <strong>L3 &lt;ATC TELEX / CPDLC</strong>.</p>
+  <div class="page">
+    <div>
+      <h4>VATSIM RADAR</h4>
+      <p>The live <a href="https://vatsim-radar.com">vatsim-radar.com</a> map, full screen in the MCDU (traffic, online controllers, details of each flight). The bottom keys stay active to go back to the other pages. Internet is required.</p>
+      <p>Signing in to an account (Login, Connect VATSIM, Connect Navigraph) is not possible in the MCDU: these buttons are hidden or do nothing; no link can replace the MCDU screen any more.</p>
+      <div class="box ok">And Vatsim Radar will be included, courtesy of <strong>Danila</strong>, the creator of Vatsim Radar, who has kindly agreed to have it included with the MCDU – thanks again to the Vatsim team!</div>
+      <h4>ACARS WEATHER</h4>
+      <p>METAR and TAF through the <a href="https://www.hoppie.nl/acars/">Hoppie ACARS</a> network; ATIS read from the VATSIM data. Enter your <strong>Hoppie logon code</strong> once (L5, free sign-up on hoppie.nl) and your <strong>callsign</strong> (R5, the same as in xPilot): they are remembered. The code is only sent to hoppie.nl.</p>
+      <h4>ATC: TELEX and CPDLC</h4>
+      <p>A screen with large buttons: status line (station, connection, ACARS), last messages (press = read again), and 4 buttons <strong>LOGON / LOGOFF</strong>, <strong>REQUEST</strong>, <strong>TELEX</strong>, <strong>ACARS ON/OFF</strong>.</p>
+      <ul>
+        <li><strong>LOGON</strong>: type the station datalink code (e.g. given in the ATIS or the controller info). Sector changes (HANDOVER) are followed automatically.</li>
+        <li><strong>TELEX</strong>: free message to a callsign (PC keyboard). Received telexes come out as a <strong>printer ticket</strong>: ROGER / UNABLE, REPLY, TEAR OFF, TICKETS.</li>
+        <li><strong>CPDLC</strong>: controller messages are shown in large print (DCDU style) with the right answers (WILCO / UNABLE / STBY, AFFIRM / NEGATIVE, ROGER). One press sends the answer after 3 s, with CANCEL. UNABLE offers a reason (performance, weather).</li>
+        <li><strong>REQUEST</strong> (after LOGON): climb, descent, direct, speed (Mach), "when higher?", "when lower?": just type the value.</li>
+        <li>A waiting message is shown over every page, with a chime and a reminder every 30 s.</li>
+      </ul>
+      <div class="box warn">The MCDU <strong>never applies</strong> a clearance: after WILCO, you set the altitude, heading or speed yourself.</div>
+    </div>
+    <div>
+      <figure><img src="images/capture_vatsim_page.png" alt="VATSIM page"><figcaption>DATA &gt; VATSIM.</figcaption></figure>
+      <figure><img src="images/capture_vatsim_radar.png" alt="VATSIM RADAR"><figcaption>VATSIM RADAR in the MCDU (cockpit screen).</figcaption></figure>
+      <figure><img src="images/capture_atc_telex.png" alt="TELEX ticket"><figcaption>Received telex: printer ticket.</figcaption></figure>
+    </div>
+  </div>
+<!-- FIN: PAGE_VATSIM_ATC -->
 
 <!-- SECTION: PAGE_OPTIONS -->
   <h3 id="p-options">OPTIONS</h3>
@@ -608,6 +641,24 @@
   <p><a href="PURISTE_EN.html#fenetres-plugin"><strong>&rarr; Chart and cards (Purist mode page)</strong></a></p>
 </section>
 <!-- FIN: FENETRES_PLUGIN -->
+
+<!-- SECTION: PORTE_DOCUMENTS (18/12/2026, V1.60) -->
+<section id="porte-documents">
+  <h2>Flight engineer folder (new in V1.60)</h2>
+  <p><em>Plugins &gt; Concorde_NGR &gt; Show / hide flight engineer folder</em>. The flight engineer's sheets, filled in automatically during the flight, in 5 tabs. They work with or without the MCDU (purist mode included) and are reset when a new flight is loaded.</p>
+  <table>
+    <tr><th>Tab</th><th>Content</th></tr>
+    <tr><td>ACCELERATION</td><td>Transonic acceleration from M0.95 (or from reheat light-up) to M1.70: one reading per minute (FL, Mach, IAS / VMO, difference, number of reheats), time, distance and fuel compared with the Air France manual; reheats 1 to 4, light-up time, duration (15 min max).</td></tr>
+    <tr><td>RANGE</td><td>Available range with the fuel on board, Air France reserves included.</td></tr>
+    <tr><td>FUEL LOG</td><td>En-route fuel log: one reading every 10 min (RECOMPUTE in flight adds a line at once), forecast and measured wind, planned fuel at destination, <strong>DRY AT</strong> column (where the tanks would run dry), <strong>VERDICT</strong> box (blue: good; orange: route reserve used but destination reachable; red: less than 12.4 t on arrival) and <strong>HOWGOZIT</strong> chart (planned, actual, projection).</td></tr>
+    <tr><td>CG</td><td>Centre of gravity and fuel transfers versus Mach, with Air France limits.</td></tr>
+    <tr><td>TECH LOG</td><td>End-of-flight technical report: max level and Mach, reheat time, TMO alarms, remarks.</td></tr>
+  </table>
+  <figure><img src="images/capture_feuilles_1.png" alt="ACCELERATION and RANGE sheets"><figcaption>ACCELERATION and RANGE.</figcaption></figure>
+  <figure><img src="images/capture_feuilles_2.png" alt="FUEL LOG, CG and TECH LOG sheets"><figcaption>FUEL LOG, CG and TECH LOG.</figcaption></figure>
+  <p class="muted">The sheets are also saved in <code>plugins\Concorde_NGR\logs\feuilles\</code>.</p>
+</section>
+<!-- FIN: PORTE_DOCUMENTS -->
 
 <!-- SECTION: SURVEILLANCE_FMS -->
 <section id="surveillance-fms">
@@ -675,6 +726,7 @@
   <p>Exception: the airfoils CONCORDE_DELTA1_NGR_V5 and CONCORDE_DELTA2_NGR_V5 are licensed under CC BY 4.0: free to reuse, including in a payware add-on, provided you credit “Concorde NGR – Pierre Romi”.</p>
   <h3>🙏 Thank you</h3>
   <p>A huge thank you to Florian, creator of the COLIMATA Concorde FXP: a passionate man, like all of us, in love with this wonderful bird, who still has so much to give.</p>
+  <p>And Vatsim Radar will be included, courtesy of <strong>Danila</strong>, the creator of <a href="https://vatsim-radar.com">Vatsim Radar</a>, who has kindly agreed to have it included with the MCDU – thanks again to the Vatsim team! Thanks also to the <a href="https://www.hoppie.nl/acars/">Hoppie ACARS</a> network for the ATC messages.</p>
   <p>Thank you also to Austin Meyer, creator of X-Plane, without whom you could not be reading this message: another passionate, an aviation fanatic.</p>
   <p>They make us dream; let us take them with us in our dreams too, as one big community of enthusiasts.</p>
   <p>And thank you to everyone who has helped me so much in this crazy passion, the greatest virus in the air these days: being a pilot!</p>
@@ -696,12 +748,14 @@
     <tr><td>V1.32</td><td>3 Dec 2026</td><td><strong>X-Plane voice by default</strong> (XPLMSpeakString); realistic Piper voices optional in the installer; installed and new version in MCDU OPTIONS 2/2; installer copied into the plugin.</td></tr>
     <tr><td>V1.41</td><td>3 Dec 2026</td><td><strong>Fix:</strong> on any aircraft other than the Concorde FXP, the NGR plugin switches itself to purist mode and does nothing (no more NGR page on another aircraft's screen, autopilot and thrust left alone). Back on the Concorde: your usual mode returns.</td></tr>
     <tr><td>V1.5</td><td>6 Dec 2026</td><td><strong>Purist mode: new MAX CLIMB / MAX CRUISE climb</strong> following the Air France manual (TU2A II-06.41 to 06.43): continuous climb, no steps (up to 3,500 ft/min); when MAX CLIMB is pressed, the autothrottle is set once (530 kt, AT1 ON, IAS ACQ); MAX CRUISE engaged at M2.00, at the TMO or around FL502; autothrottle MACH HOLD at M2.05 at most; throttles left to the pilot; switching MAX CLIMB off also switches MAX CRUISE off. <strong>Visible afterburner</strong> (flames at the nozzles, installed by <code>Concorde_NGR_Installer.exe</code> from the Laminar F-14 Tomcat supplied with X-Plane 12). Various fixes.</td></tr>
+<tr><td>V1.53 – V1.55</td><td>8 – 10 Dec 2026</td><td>NGR autopilot: MAX CLIMB and MAX CRUISE flown with NGR throttles, NGR trim, MAX CLIMB refused if ALT SEL too low; NGR DEBUG sheet and flight log; MAX CRUISE limited to M2.02 (no more overspeed in cruise).</td></tr>
+    <tr><td>V1.60</td><td>18 Dec 2026</td><td><strong>VATSIM RADAR map</strong> in the MCDU (DATA &gt; VATSIM), courtesy of Danila, creator of Vatsim Radar; <strong>ATC through Hoppie</strong>: TELEX (printer ticket), CPDLC (DCDU), REQUESTS, ACARS WEATHER (METAR, TAF, ATIS); <strong>flight engineer folder</strong> (ACCELERATION, RANGE, FUEL LOG with VERDICT and HOWGOZIT, CG, TECH LOG); transonic MAX CLIMB kept close to VMO (level off rather than climb, TU2A II-06.42); FUEL PRED matched to Air France tables; FMS LOAD: ascending cruise and RESET F-PLN; IAS HOLD held within 2 kt; reheats counted from their switches; <strong>Skunkcrafts no longer used</strong>: updates through <code>Concorde_NGR_Installer.exe</code>.</td></tr>
 <tr><td>V1.4</td><td>3 Dec 2026</td><td><strong>TAKE-OFF card</strong> (Air France style, CONCORDE NGR header: V1 / VR / V2, A3, P7 / FF, N2 / EGT, trim, every box can be written by hand); <strong>handwriting</strong> on the take-off and landing cards; manual: <a href="PURISTE_EN.html">Purist mode</a> page (guide, chart, cards) and <a href="CARTON_DECOLLAGE_EN.html">Take-off card</a> page (Air France tables and explanations), NGR background; the manual is now in <code>plugins\Concorde_NGR\notice</code>.</td></tr>
   </table>
 </section>
 <!-- FIN: HISTORIQUE -->
 
 </main>
-<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.5 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
+<footer style="max-width:980px;margin:30px auto 0;color:var(--dim);font-size:13px">Concorde NGR · manual V1.60 · <a href="NOTICE_FR.html" style="color:var(--acc)">Version française</a></footer>
 </body>
 </html>
